@@ -1,77 +1,36 @@
-# LoopBack Point — Full-Stack Prototype (FastAPI + Next.js)
+# LoopBack Point — Offline Interactive Prototype
 
-Neighborhood return station platform for reusable food and grocery packaging, built for **Assignment 6 (Techno India University, West Bengal)**.
+Neighborhood return station prototype for reusable food and grocery packaging, built for **Assignment 6 (Techno India University, West Bengal)**.
 
-## Architecture
+This project runs **completely offline** in any modern web browser using plain **HTML, CSS, and JavaScript** — no backend server, database, or installation required.
 
-- **`backend/` (FastAPI + SQLite + Pydantic v2)**
-  - REST API with parameterized SQLite queries (WAL mode, foreign keys enabled).
-  - Strict request validation (`extra="forbid"`, regex ID/time checks, enum literals, length limits).
-  - Security headers middleware (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cache-Control: no-store` on API routes).
-  - Explicit CORS allowlist configured via environment variables.
-  - Operator role protected with constant-time passcode verification (`hmac.compare_digest`), signed expiring Bearer tokens, and lightweight rate limiting.
-  - Customer journey remains **anonymous with no login required**, honoring the project's *Privacy & Inclusion* hard gate.
-- **`frontend/` (Next.js App Router + TypeScript + Tailwind CSS v4)**
-  - Warm civic-wayfinding visual system (paper canvas, charcoal ink, forest signal green, amber/vermilion status states, `DM Sans` + `IBM Plex Mono`).
-  - Reusable components under `frontend/src/components/` (`AppHeader`, `BottomNav`, `StatusBadge`, `CapacityMeter`, `StationCard`, `StationSignage`, `ContainerCheck`, `OutcomeBanner`, `IssueReportForm`, `EmptyState`, `OperatorUnlock`).
-  - Typed API client in `frontend/src/lib/api.ts` with request timeout and clean error parsing.
-  - Security headers configured in `frontend/next.config.ts`.
+## How to Use
+
+1. Open `index.html` directly in your browser (double-click it, or right-click → **Open with** → Chrome / Edge / Firefox).
+2. Use the mobile app frame to walk through the user journey, or click the **Quick Demo Controls** in the left sidebar to jump directly to key states:
+   - **Happy Path (Open Station)**
+   - **Unexpected: Full Station**
+   - **Unexpected: Unaccepted Item**
+   - **Switch to Operator Role**
+3. All demo state is saved locally in your browser's `localStorage`. Click **Reset Demo Data** anytime to restore the initial sample stations and issues.
 
 ## Screens & Flows
 
-1. **Discover Return Points (`/`)** — Filter stations (`All points`, `Open now`, `On my route`), inspect live capacities, and see any active reminder.
-2. **Station Guide & Check (`/stations/[id]`)** — Physical signage preview, container eligibility selector (including **single-use** and **un-rinsed** rejection handling), and 3-point prep checklist.
-3. **Outcome & Recovery (`/stations/[id]`)** — Unmistakable **Return accepted** confirmation with reference code, OR full/closed station recovery showing the nearest open alternate point and an operator issue report form.
-4. **Optional Routine Reminders (`/reminders`)** — Create, pause/resume, or opt out of anonymous reminders tied to everyday errands.
-5. **Operator Console (`/operator`)** — Passcode-protected dashboard to log collections (empty bin to 0%), mark stations full/closed/reopen, and resolve user-reported issues.
+1. **Discover Return Points** — Filter stations (`All`, `Open Now`, `On My Route`), inspect live mock capacities, and jump to a full station example.
+2. **Station Guide & Check** — Physical signage preview, container eligibility selector (blocks unaccepted/un-rinsed items with clear guidance), and prep checklist.
+3. **Confirmation / Recovery** — Unmistakable **Return Accepted!** confirmation with mock reference code, OR full/closed station recovery showing the nearest open alternate point, an issue report form, and an optional follow-up reminder.
+4. **Optional Routine Reminders** — Create, pause/resume, or delete anonymous reminders tied to everyday errands.
+5. **Operator Dashboard** — Monitor capacities, mark stations `Open` / `Full` / `Closed`, log collections (empty bin), and resolve user-reported issues.
 
-## Quick Start (Local Development)
+## Files
 
-### 1. Start the FastAPI Backend
+- `index.html` — Page structure, mobile prototype frame, and desktop presenter sidebar.
+- `styles.css` — Visual styling, responsive layout, status colors, and accessibility focus states.
+- `app.js` — Interactive state management, `localStorage` persistence, and all 5 screens.
+- `PROTOTYPE_CHECKLIST_AND_GUIDE.md` — Assignment 6 checklist, screen explanations, assumptions, scope limits, and video walkthrough script.
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-uvicorn app.main:app --reload --port 8000
-```
+## Privacy & Scope Notes
 
-- API health check: `http://127.0.0.1:8000/api/health`
-- Interactive OpenAPI docs (development mode only): `http://127.0.0.1:8000/docs`
-- Default local demo operator passcode: `loopback-demo-2026` (change `LOOPBACK_OPERATOR_PASSCODE` in `backend/.env` before sharing/deploying).
-
-### 2. Start the Next.js Frontend
-
-Open a second terminal:
-
-```powershell
-cd frontend
-npm install
-Copy-Item .env.example .env.local
-npm run dev
-```
-
-- App URL: `http://localhost:3000`
-
-## Running Tests & Checks
-
-```powershell
-# Backend API & security tests
-cd backend
-.\.venv\Scripts\Activate.ps1
-pytest
-
-# Frontend typecheck & production build
-cd frontend
-npm run typecheck
-npm run build
-```
-
-## Security Notes
-
-- Never commit `.env`, `.env.local`, or `backend/data/*.db`.
-- In production (`LOOPBACK_ENV=production`), `backend/app/config.py` requires explicit `LOOPBACK_OPERATOR_PASSCODE` and `LOOPBACK_TOKEN_SECRET` (>= 32 chars), and disables `/docs`.
-- All SQL statements use parameterized placeholders (`?`) and all API inputs use strict Pydantic validation.
-- No `dangerouslySetInnerHTML`, no hardcoded real secrets, and no PII is collected from packaging users.
+- **No login, app download, or personal data required** to complete a return.
+- Sample data (4 neighborhood stations, mock distances, and mock confirmation codes) is stored only in your browser.
+- Live GPS/maps, real SMS/push notifications, payments/deposits, and backend APIs are intentionally omitted for this college prototype.
