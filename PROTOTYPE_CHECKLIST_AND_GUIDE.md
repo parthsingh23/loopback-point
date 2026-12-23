@@ -11,7 +11,7 @@
 This prototype is a responsive **Next.js (App Router) + TypeScript + Tailwind CSS** website. All data is mocked and persisted locally in your browser's `localStorage` — no backend server, login, or database is required.
 
 ### Open the Live Website
-- Deployed on **Vercel** (link provided after deployment), or run locally using the steps below.
+- **Live Demo:** [https://loopbackpoint.vercel.app/](https://loopbackpoint.vercel.app/) (deployed on Vercel), or run locally using the steps below.
 
 ### Run Locally
 ```bash

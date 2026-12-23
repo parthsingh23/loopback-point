@@ -2,6 +2,8 @@
 
 Neighborhood return station web prototype for reusable food and grocery packaging, built for **Assignment 6 (Techno India University, West Bengal)**.
 
+**Live Demo:** [https://loopbackpoint.vercel.app/](https://loopbackpoint.vercel.app/)
+
 Now built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS** as a responsive desktop-and-mobile website. All data is mocked and persisted locally in your browser's `localStorage` — no backend server or database required.
 
 ## Run Locally
