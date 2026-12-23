@@ -1,0 +1,31 @@
+{
+  "name": "loopback-point",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LoopBack Point — Neighborhood return station prototype for reusable food and grocery packaging (Assignment 6, Techno India University).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parthsingh23/loopback-point.git"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}
