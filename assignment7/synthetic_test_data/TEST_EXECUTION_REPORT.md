@@ -1,16 +1,16 @@
-# Assignment 8 — Synthetic Functional Test Execution Report
+# Assignment 7 — Synthetic Functional Test Execution Report
 
 > **Dataset Classification:** `SYNTHETIC_TEST_FIXTURES_ONLY`  
-> **Important:** Every check below tests **software behavior and fixture integrity only**. No real human participants were interviewed, observed, or surveyed. Do **not** copy synthetic fixtures or QA SUS vectors into the human-participant sections of the Assignment 8 submission.
+> **Important:** Every check below tests **software behavior and fixture integrity only**. No real human participants were interviewed, observed, or surveyed. Do **not** copy synthetic fixtures or QA SUS vectors into the human-participant sections of the Assignment 7 submission.
 
 ---
 
 ## 1. Repository & Branch Information
 
 - **Repository:** `parthsingh23/loopback-point`
-- **Working branch:** `assignment8` (tracking `origin/assignment8`)
+- **Working branch:** `assignment7` (tracking `origin/assignment7`)
 - **Baseline branch:** `main` (Version 1, untouched)
-- **Previous commit:** `4a4a35a` (*Assignment 8: complete functional validation and documentation*)
+- **Previous commit:** `4a4a35a` (*Assignment 7: complete functional validation and documentation*)
 - **Scope note:** Untracked `submission/` folder was preserved and excluded from all commits.
 
 ---
@@ -53,8 +53,8 @@ Those duplicated test implementations have been **removed** and replaced with a 
 
 | Category | Command / Source | Total | Passed | Failed | Pending / Manual |
 |---|---|---|---|---|---|
-| **Production-logic tests** | `node assignment8/synthetic_test_data/run_functional_tests.mjs` | 13 | 13 | 0 | 0 |
-| **Fixture & calculator audits** | `node assignment8/synthetic_test_data/run_functional_tests.mjs` | 3 | 3 | 0 | 0 |
+| **Production-logic tests** | `node assignment7/synthetic_test_data/run_functional_tests.mjs` | 13 | 13 | 0 | 0 |
+| **Fixture & calculator audits** | `node assignment7/synthetic_test_data/run_functional_tests.mjs` | 3 | 3 | 0 | 0 |
 | **Static type check** | `npm.cmd run typecheck` (`tsc --noEmit`) | 1 | 1 | 0 | 0 |
 | **Production build** | `npm.cmd run build` (`next build`) | 1 | 1 | 0 | 0 |
 | **Automated browser CDP smoke checks** | Headless Microsoft Edge (1280×920) | 7 | 7 | 0 | Mobile viewport & keyboard focus audit pending |
@@ -95,9 +95,9 @@ Those duplicated test implementations have been **removed** and replaced with a 
 
 1. **Mutually exclusive Discover filter tabs (`CUST-01` wording):** `All Points`, `Open Now`, and `On My Route` remain single-select tabs in `DiscoverScreen`.
 2. **Alternate station ranking (`src/lib/stations.ts`):** `findAlternateOpenStation` returns the first open non-excluded entry in the `stations` array rather than sorting by numeric distance.
-3. **SUS calculator minimum participant guard (Fixed):** `assignment8/sus-calculator.html` now displays per-participant `Empty` / `Incomplete (X/10)` / `Complete` status and withholds the reportable average until at least 3 complete questionnaires are entered.
+3. **SUS calculator minimum participant guard (Fixed):** `assignment7/sus-calculator.html` now displays per-participant `Empty` / `Incomplete (X/10)` / `Complete` status and withholds the reportable average until at least 3 complete questionnaires are entered.
 4. **Node module-type warning:** Running `run_functional_tests.mjs` emits a non-fatal `MODULE_TYPELESS_PACKAGE_JSON` warning when importing `.ts` files because `package.json` omits `"type": "module"`.
-5. **Captured screenshots (`assignment8/screenshots/`):** Genuine headless Edge screenshots captured at `1280×920` — `V1-01-discover.png`, `V1-02-station.png` (from `https://loopbackpoint.vercel.app/`), and `V2-01-discover.png` through `V2-06-operator.png` (from local `assignment8` build).
+5. **Captured screenshots (`assignment7/screenshots/`):** Genuine headless Edge screenshots captured at `1280×920` — `V1-01-discover.png`, `V1-02-station.png` (from `https://loopbackpoint.vercel.app/`), and `V2-01-discover.png` through `V2-06-operator.png` (from local `assignment7` build).
 6. **CDP check note on `V2-05-reminder.png`:** An initial case-sensitive assertion checked `"Saved & Active"` while the UI renders CSS uppercase `"SAVED & ACTIVE"`; visual inspection of `V2-05-reminder.png` confirmed `SAVED & ACTIVE` with `Saturday` at `18:30` near `Central Market Grocery`.
 
 ---
@@ -134,7 +134,7 @@ Those duplicated test implementations have been **removed** and replaced with a 
 ## 8. Evidence Separation & Academic Requirements
 
 1. **Automated software tests:** `16 / 16 PASS` (`13` direct production-logic tests + `3` fixture/SUS audits).
-2. **Browser interaction tests:** Desktop (`1280×920`) and mobile (`390×844`) CDP smoke checks **PASS**; `8` desktop + `4` mobile genuine screenshots captured in `assignment8/screenshots/`.
+2. **Browser interaction tests:** Desktop (`1280×920`) and mobile (`390×844`) CDP smoke checks **PASS**; `8` desktop + `4` mobile genuine screenshots captured in `assignment7/screenshots/`.
 3. **Manual/CDP accessibility checks:** Focus visibility, `Tab`/`Shift+Tab`, accessible names, and mobile tap-target improvements **PASS**; screen-reader & full WCAG audit **NOT TESTED**.
 4. **Heuristic observations:** Mutually exclusive Discover tabs, array-order alternate station selection, and fixed SUS 3-participant guard.
 5. **Simulated walkthroughs:** `SIM-01`–`SIM-04` are synthetic fixtures — **not** human usability research.

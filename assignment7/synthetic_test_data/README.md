@@ -1,4 +1,4 @@
-# Assignment 8 — Synthetic Test Dataset
+# Assignment 7 — Synthetic Test Dataset
 
 **Status: SYNTHETIC / SIMULATED DATA — NOT REAL PARTICIPANT EVIDENCE**
 
@@ -6,7 +6,7 @@ This dataset is intended for local CLI-driven functional testing, demonstration,
 
 ## Scenario basis
 
-The scenarios use the real LoopBack Point mock-data model and station IDs already present in `src/data/mockData.ts` on the `assignment8` branch:
+The scenarios use the real LoopBack Point mock-data model and station IDs already present in `src/data/mockData.ts` on the `assignment7` branch:
 
 - `central-market`: Central Market Grocery, open, 22/40 capacity.
 - `campus-north`: Campus North Gate, open, 33/40 capacity.
@@ -25,4 +25,4 @@ The app supports customer discovery, container eligibility, checklist validation
 
 ## Important
 
-Synthetic personas are test fixtures, not people. Synthetic feedback is a hypothesis about possible friction, not evidence that anyone experienced it. For actual Assignment 8 evidence, use real participants or ask the instructor whether an explicitly labeled solo heuristic evaluation is an acceptable alternative.
+Synthetic personas are test fixtures, not people. Synthetic feedback is a hypothesis about possible friction, not evidence that anyone experienced it. For actual Assignment 7 evidence, use real participants or ask the instructor whether an explicitly labeled solo heuristic evaluation is an acceptable alternative.

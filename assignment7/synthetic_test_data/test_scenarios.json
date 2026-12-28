@@ -2,7 +2,7 @@
   "dataset_status": "SYNTHETIC_TEST_FIXTURES_ONLY",
   "purpose": "CLI-driven functional testing and demonstration. Not actual user research.",
   "source_alignment": {
-    "branch": "assignment8",
+    "branch": "assignment7",
     "source_files": [
       "src/data/mockData.ts",
       "src/types/loopback.ts",

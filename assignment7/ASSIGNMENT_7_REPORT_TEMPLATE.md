@@ -1,16 +1,16 @@
-# Assignment 8: Usability Testing and Iteration — LoopBack Point
+# Assignment 7: Usability Testing and Iteration — LoopBack Point
 
 > **Team:** Ankita Mondal (251001001068) · Adwitiya Biswas (251001001067) · Hrishove Das (251001001052) · Parth Singh (251001001079)  
 > **Institution:** Techno India University, West Bengal  
 > **Prototype (Version 1 baseline):** `main` branch · [https://loopbackpoint.vercel.app/](https://loopbackpoint.vercel.app/)  
-> **Prototype (Version 2 iteration):** `assignment8` branch  
+> **Prototype (Version 2 iteration):** `assignment7` branch  
 > **Submission Format:** Export this completed document (with real user observations, exact quotes, SUS ratings, and screenshots) to **one Word document (`.docx`)**.
 
 ---
 
 ## Integrity Note (Before You Submit)
 
-Per the *Submission 8 Guidelines*, **do not submit AI-written or fabricated observations**. Every observer worksheet, quote, severity finding, and SUS rating below contains placeholders for your **3–5 real test participants** (people who match the user personas and **did not build** the prototype). Replace every `[...]` placeholder with what you actually observed and heard.
+Per the *Submission 7 Guidelines*, **do not submit AI-written or fabricated observations**. Every observer worksheet, quote, severity finding, and SUS rating below contains placeholders for your **3–5 real test participants** (people who match the user personas and **did not build** the prototype). Replace every `[...]` placeholder with what you actually observed and heard.
 
 ---
 
@@ -303,7 +303,7 @@ Turn your real observations into findings using one table per finding.
 ### A. System Usability Scale (SUS) Questionnaire
 
 After testing, each participant rates all 10 statements from **1 (Strongly Disagree)** to **5 (Strongly Agree)**.  
-*Tip: Open `assignment8/sus-calculator.html` in your browser to automatically calculate every participant's score and the team average!*
+*Tip: Open `assignment7/sus-calculator.html` in your browser to automatically calculate every participant's score and the team average!*
 
 | No. | Statement | P1 | P2 | P3 | P4 | P5 |
 |---|---|---|---|---|---|---|
@@ -332,9 +332,9 @@ After testing, each participant rates all 10 statements from **1 (Strongly Disag
 
 ### B. Build Version 2 — Before & After Comparison
 
-*(Candidate Version 2 improvements are already implemented on the `assignment8` branch so you can compare against `main` / Version 1. Adjust this table to match your **top two real issues** from testing.)*
+*(Candidate Version 2 improvements are already implemented on the `assignment7` branch so you can compare against `main` / Version 1. Adjust this table to match your **top two real issues** from testing.)*
 
-| Before (Version 1 — `main`) | Issue / Evidence That Led to the Change | After (Version 2 — `assignment8`) |
+| Before (Version 1 — `main`) | Issue / Evidence That Led to the Change | After (Version 2 — `assignment7`) |
 |---|---|---|
 | `[Insert screenshot of V1 Station screen]` | **Multi-container drop-off & unclear disabled CTA.** In V1, users can only return 1 container per flow, prep checkboxes default to pre-checked, and the disabled drop-off button gives no inline reason. *(`[Add real user quote/evidence here]`)* | `[Insert screenshot of V2 Station screen]` — Added quantity stepper (`1–5`, bounded by open slots), live capacity preview, opt-in prep checklist with **Confirm all 3** shortcut, and inline reason banner above the disabled button. |
 | `[Insert screenshot of V1 Discover / Outcome / Reminders screen]` | **Discovery filtering, report confirmation & custom day picker.** In V1, Discover lacks search/item filtering, issue reports show only a fleeting 3-second toast without keeping the `ISS-xxx` ID, return history isn't saved, and "Custom day & time" has no day picker. *(`[Add real user quote/evidence here]`)* | `[Insert screenshot of V2 Discover / Outcome / Reminders screen]` — Added search & accepted-item filter, persistent inline `ISS-xxx` confirmation card, session **Recent Returns** receipt log, custom **Preferred Day** selector, and Operator **Open / Done / All** issue filter pills. |
