@@ -1,0 +1,81 @@
+{
+  "dataset_status": "SYNTHETIC_CALCULATOR_QA_ONLY_NOT_PARTICIPANT_DATA",
+  "warning": "These answer vectors are fabricated test inputs only, to verify SUS arithmetic and calculator export. They are not user responses and must never be presented as participant ratings or as an assignment result.",
+  "scale": "1 = Strongly Disagree; 5 = Strongly Agree",
+  "calculation": "Odd-numbered items: rating - 1. Even-numbered items: 5 - rating. Sum contributions and multiply by 2.5.",
+  "fixtures": [
+    {
+      "fixture_id": "QA-SUS-01",
+      "label": "Synthetic response vector A",
+      "ratings": [
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2,
+        4,
+        2
+      ],
+      "score": 75
+    },
+    {
+      "fixture_id": "QA-SUS-02",
+      "label": "Synthetic response vector B",
+      "ratings": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        3,
+        3,
+        2,
+        4,
+        3
+      ],
+      "score": 60
+    },
+    {
+      "fixture_id": "QA-SUS-03",
+      "label": "Synthetic response vector C",
+      "ratings": [
+        4,
+        2,
+        3,
+        2,
+        4,
+        2,
+        4,
+        3,
+        4,
+        2
+      ],
+      "score": 70
+    },
+    {
+      "fixture_id": "QA-SUS-04",
+      "label": "Synthetic response vector D",
+      "ratings": [
+        5,
+        1,
+        4,
+        1,
+        4,
+        1,
+        5,
+        1,
+        4,
+        1
+      ],
+      "score": 92.5
+    }
+  ],
+  "notes": [
+    "Use these to test that the calculator handles multiple columns and produces the listed arithmetic outputs.",
+    "Do not copy these values into the Q4 participant columns.",
+    "Do not calculate or report an average as a measured system usability score from these fixtures."
+  ]
+}

@@ -5,7 +5,7 @@ import type {
   Station,
 } from "@/types/loopback";
 
-export const STORAGE_KEY = "loopback_point_prototype_v1";
+export const STORAGE_KEY = "loopback_point_prototype_v2";
 
 export const DEFAULT_STATIONS: Station[] = [
   {
@@ -124,6 +124,23 @@ export const REMINDER_TRIGGERS = [
   "Custom day & time",
 ] as const;
 
+export const DAY_OPTIONS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+] as const;
+
+export const ACCEPTED_ITEM_FILTERS = [
+  "All Items",
+  "LoopBack Bowls",
+  "LoopBack Cups",
+  "Partner Grocery Crates",
+] as const;
+
 export function createInitialState(): AppState {
   return {
     screen: "discover",
@@ -131,19 +148,23 @@ export function createInitialState(): AppState {
     filter: "all",
     selectedStationId: "central-market",
     selectedContainerId: "bowl",
+    returnQuantity: 1,
     simulateFull: false,
     prepChecks: {
-      empty: true,
-      lid: true,
-      label: true,
+      empty: false,
+      lid: false,
+      label: false,
     },
     lastOutcome: null,
+    lastReportedIssue: null,
+    returnHistory: [],
     stations: structuredClone(DEFAULT_STATIONS),
     issues: structuredClone(DEFAULT_ISSUES),
-    returnsCount: 1,
+    returnsCount: 0,
     reminder: {
       enabled: false,
       trigger: "Next grocery trip",
+      customDay: "Saturday",
       customTime: "18:30",
       stationId: "central-market",
       channel: "In-app preview",

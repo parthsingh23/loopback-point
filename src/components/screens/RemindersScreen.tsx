@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bell, ShieldCheck } from "lucide-react";
-import { REMINDER_TRIGGERS } from "@/data/mockData";
+import { DAY_OPTIONS, REMINDER_TRIGGERS } from "@/data/mockData";
 import { getStation } from "@/lib/stations";
 import type { ReminderSettings, Station } from "@/types/loopback";
 
@@ -10,7 +10,7 @@ interface RemindersScreenProps {
   reminder: ReminderSettings;
   stations: Station[];
   onTriggerChange: (trigger: string) => void;
-  onSave: (stationId: string, customTime: string) => void;
+  onSave: (stationId: string, customTime: string, customDay?: string) => void;
   onTogglePause: () => void;
   onDelete: () => void;
 }
@@ -24,18 +24,21 @@ export function RemindersScreen({
   onDelete,
 }: RemindersScreenProps) {
   const [stationId, setStationId] = useState(reminder.stationId);
+  const [customDay, setCustomDay] = useState(reminder.customDay);
   const [customTime, setCustomTime] = useState(reminder.customTime);
 
   useEffect(() => {
     setStationId(reminder.stationId);
+    setCustomDay(reminder.customDay);
     setCustomTime(reminder.customTime);
-  }, [reminder.stationId, reminder.customTime]);
+  }, [reminder.stationId, reminder.customDay, reminder.customTime]);
 
   const previewStation = getStation(stations, stationId);
+  const isCustom = reminder.trigger === "Custom day & time";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSave(stationId, customTime);
+    onSave(stationId, customTime, customDay);
   };
 
   return (
@@ -84,7 +87,7 @@ export function RemindersScreen({
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className={`grid gap-4 ${isCustom ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             <div>
               <label
                 htmlFor="remStation"
@@ -105,6 +108,29 @@ export function RemindersScreen({
                 ))}
               </select>
             </div>
+
+            {isCustom && (
+              <div>
+                <label
+                  htmlFor="remDay"
+                  className="mb-1.5 block text-xs font-bold text-slate-700"
+                >
+                  Preferred Day
+                </label>
+                <select
+                  id="remDay"
+                  value={customDay}
+                  onChange={(e) => setCustomDay(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                >
+                  {DAY_OPTIONS.map((day) => (
+                    <option key={day} value={day}>
+                      {day}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div>
               <label
@@ -175,9 +201,18 @@ export function RemindersScreen({
                   : "Draft Preview"}
               </p>
               <p className="mt-1.5 italic">
-                &ldquo;Don&apos;t forget your rinsed container on your{" "}
-                <strong>{reminder.trigger}</strong> near{" "}
-                <strong>{previewStation.name}</strong> ({customTime}).&rdquo;
+                &ldquo;Don&apos;t forget your rinsed container{" "}
+                {isCustom ? (
+                  <>
+                    on <strong>{customDay}</strong> at{" "}
+                    <strong>{customTime}</strong>
+                  </>
+                ) : (
+                  <>
+                    on your <strong>{reminder.trigger}</strong> ({customTime})
+                  </>
+                )}{" "}
+                near <strong>{previewStation.name}</strong>.&rdquo;
               </p>
             </div>
           </div>

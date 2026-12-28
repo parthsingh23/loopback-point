@@ -14,17 +14,20 @@ import {
   getEffectiveStatus,
   getStation,
 } from "@/lib/stations";
-import type { ReturnOutcome, Station } from "@/types/loopback";
+import type { IssueReport, ReturnOutcome, ReturnRecord, Station } from "@/types/loopback";
 
 interface OutcomeScreenProps {
   outcome: ReturnOutcome;
   stations: Station[];
   returnsCount: number;
+  returnHistory: ReturnRecord[];
+  lastReportedIssue: IssueReport | null;
   onGoDiscover: () => void;
   onGoStation: () => void;
   onGoReminders: () => void;
   onRouteAlternate: (stationId: string) => void;
   onReportIssue: (type: string, note: string) => void;
+  onClearReportedIssue: () => void;
   onRecoveryReminder: () => void;
 }
 
@@ -32,11 +35,14 @@ export function OutcomeScreen({
   outcome,
   stations,
   returnsCount,
+  returnHistory,
+  lastReportedIssue,
   onGoDiscover,
   onGoStation,
   onGoReminders,
   onRouteAlternate,
   onReportIssue,
+  onClearReportedIssue,
   onRecoveryReminder,
 }: OutcomeScreenProps) {
   const [issueType, setIssueType] = useState("Bin Full / Overflow");
@@ -58,9 +64,11 @@ export function OutcomeScreen({
             Return Accepted!
           </h1>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-slate-700 sm:text-base">
-            Your <strong>{outcome.itemLabel}</strong> was logged at{" "}
-            <strong>{station.name}</strong>. Continue your trip without carrying
-            an empty container.
+            <strong>
+              {outcome.quantity ?? 1} × {outcome.itemLabel}
+            </strong>{" "}
+            logged at <strong>{station.name}</strong>. Continue your trip
+            without carrying empty containers.
           </p>
           {outcome.code && (
             <div className="mt-5 inline-flex items-center rounded-full border border-dashed border-emerald-600 bg-white px-4 py-1.5 font-mono text-sm font-bold text-emerald-800">
@@ -106,6 +114,38 @@ export function OutcomeScreen({
             </div>
           </dl>
         </div>
+
+        {returnHistory.length > 0 && (
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-sm font-bold text-slate-900">
+              Recent Returns (This Session)
+            </h2>
+            <ul className="mt-3 divide-y divide-slate-100">
+              {returnHistory.slice(0, 5).map((rec) => (
+                <li
+                  key={rec.code}
+                  className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs"
+                >
+                  <div>
+                    <span className="font-semibold text-slate-900">
+                      {rec.quantity} × {rec.itemLabel}
+                    </span>
+                    <span className="text-slate-500">
+                      {" "}
+                      · {rec.stationName}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-slate-400">{rec.createdAt}</span>
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono font-semibold text-slate-700">
+                      {rec.code}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className="flex flex-col gap-3 sm:flex-row">
           <button
@@ -233,56 +273,81 @@ export function OutcomeScreen({
             <span className="font-semibold">Operator</span> dashboard.
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-            <div>
-              <label
-                htmlFor="issueType"
-                className="mb-1.5 block text-xs font-bold text-slate-700"
+          {lastReportedIssue ? (
+            <div className="mt-4 space-y-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                <div>
+                  <p className="font-bold">
+                    Report submitted ({lastReportedIssue.id})
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-emerald-900">
+                    <strong>{lastReportedIssue.type}</strong> for{" "}
+                    {lastReportedIssue.stationName} is now visible in the{" "}
+                    <span className="font-semibold">Operator</span> dashboard.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={onClearReportedIssue}
+                className="rounded-lg border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
               >
-                What happened?
-              </label>
-              <select
-                id="issueType"
-                value={issueType}
-                onChange={(e) => setIssueType(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
-              >
-                <option value="Bin Full / Overflow">
-                  Bin is full / cannot close slot
-                </option>
-                <option value="Station Closed Early">
-                  Station locked or closed during open hours
-                </option>
-                <option value="Signage Unclear">
-                  Signage damaged or unclear
-                </option>
-              </select>
+                Submit another report
+              </button>
             </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+              <div>
+                <label
+                  htmlFor="issueType"
+                  className="mb-1.5 block text-xs font-bold text-slate-700"
+                >
+                  What happened?
+                </label>
+                <select
+                  id="issueType"
+                  value={issueType}
+                  onChange={(e) => setIssueType(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                >
+                  <option value="Bin Full / Overflow">
+                    Bin is full / cannot close slot
+                  </option>
+                  <option value="Station Closed Early">
+                    Station locked or closed during open hours
+                  </option>
+                  <option value="Signage Unclear">
+                    Signage damaged or unclear
+                  </option>
+                </select>
+              </div>
 
-            <div>
-              <label
-                htmlFor="issueNote"
-                className="mb-1.5 block text-xs font-bold text-slate-700"
+              <div>
+                <label
+                  htmlFor="issueNote"
+                  className="mb-1.5 block text-xs font-bold text-slate-700"
+                >
+                  Optional note
+                </label>
+                <textarea
+                  id="issueNote"
+                  rows={3}
+                  value={issueNote}
+                  onChange={(e) => setIssueNote(e.target.value)}
+                  placeholder="e.g., Slot looks jammed near east exit"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full rounded-xl border border-slate-300 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
               >
-                Optional note
-              </label>
-              <textarea
-                id="issueNote"
-                rows={3}
-                value={issueNote}
-                onChange={(e) => setIssueNote(e.target.value)}
-                placeholder="e.g., Slot looks jammed near east exit"
-                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full rounded-xl border border-slate-300 bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
-            >
-              Send Report to Operator
-            </button>
-          </form>
+                Send Report to Operator
+              </button>
+            </form>
+          )}
         </section>
       </div>
     </div>

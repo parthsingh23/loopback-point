@@ -1,0 +1,257 @@
+{
+  "dataset_status": "SYNTHETIC_TEST_FIXTURES_ONLY",
+  "purpose": "CLI-driven functional testing and demonstration. Not actual user research.",
+  "source_alignment": {
+    "branch": "assignment8",
+    "source_files": [
+      "src/data/mockData.ts",
+      "src/types/loopback.ts",
+      "src/lib/stations.ts"
+    ],
+    "baseline_entities": [
+      "central-market",
+      "campus-north",
+      "metro-plaza",
+      "hostel-b",
+      "ISS-101"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "CUST-01",
+      "role": "customer",
+      "persona_fixture": "Sima-like weekly grocery shopper",
+      "title": "Find an on-route station and return two clean bowls",
+      "preconditions": [
+        "Fresh browser state",
+        "Central Market Grocery is Open at 22/40"
+      ],
+      "steps": [
+        "Open Discover",
+        "Filter to On Route and Open",
+        "Open Central Market Grocery",
+        "Select LoopBack Bowl",
+        "Set quantity to 2",
+        "Confirm all three preparation checks",
+        "Submit Drop Off"
+      ],
+      "expected": [
+        "Central Market Grocery remains the selected station",
+        "Drop-off is enabled only after all checks are confirmed",
+        "Success receipt shows 2 x LoopBack Bowl",
+        "Capacity changes from 22/40 to 24/40",
+        "Session return count increases by 2"
+      ],
+      "pass_criteria": [
+        "All expected outcomes are visible and state remains correct after refresh"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "CUST-02",
+      "role": "customer",
+      "persona_fixture": "Ram-like commuter checking container rules",
+      "title": "Reject a disposable single-use box",
+      "preconditions": [
+        "Central Market Grocery is Open"
+      ],
+      "steps": [
+        "Open Central Market Grocery",
+        "Select Single-use Box",
+        "Inspect the eligibility message",
+        "Attempt to locate an enabled drop-off action"
+      ],
+      "expected": [
+        "Single-use Box is marked not accepted",
+        "The reason explains that only stamped reusable containers are accepted",
+        "No successful drop-off is possible from this selection",
+        "Station capacity and return count remain unchanged"
+      ],
+      "pass_criteria": [
+        "Unaccepted container cannot be submitted"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "CUST-03",
+      "role": "customer",
+      "persona_fixture": "First-time return user",
+      "title": "Prevent drop-off until preparation checklist is complete",
+      "preconditions": [
+        "Central Market Grocery is Open",
+        "LoopBack Bowl selected"
+      ],
+      "steps": [
+        "Open station screen",
+        "Leave all three preparation checks unchecked",
+        "Inspect disabled-action explanation",
+        "Check only two items",
+        "Check the final item"
+      ],
+      "expected": [
+        "Drop-off starts disabled",
+        "Inline explanation identifies the incomplete checklist",
+        "Drop-off stays disabled with only two checks",
+        "Drop-off becomes enabled after all three checks"
+      ],
+      "pass_criteria": [
+        "The CTA state follows the three checklist values exactly"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "CUST-04",
+      "role": "customer",
+      "persona_fixture": "Ram-like commuter with little spare time",
+      "title": "Recover from a full station and report the issue",
+      "preconditions": [
+        "Metro Plaza Exit is Full at 40/40",
+        "Central Market Grocery is Open",
+        "ISS-101 is unresolved"
+      ],
+      "steps": [
+        "Open Metro Plaza Exit",
+        "Review the full-station recovery screen",
+        "Identify the nearest available alternate shown by the app",
+        "Submit a Bin Full / Overflow report with note 'Bin is full; unable to insert container.'",
+        "Open Operator view"
+      ],
+      "expected": [
+        "App warns not to leave the container outside the bin",
+        "An available alternate station is presented",
+        "New report receives an ISS-* reference and appears in Operator issue list",
+        "Existing ISS-101 remains unresolved until explicitly handled"
+      ],
+      "pass_criteria": [
+        "Recovery path is available and new issue is visible in Operator view"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "CUST-05",
+      "role": "customer",
+      "persona_fixture": "Customer whose preferred point is unavailable",
+      "title": "Handle a closed station and set a custom reminder",
+      "preconditions": [
+        "Hostel Block B Lobby is Closed",
+        "Central Market Grocery is Open"
+      ],
+      "steps": [
+        "Open Hostel Block B Lobby",
+        "Review closed-station recovery",
+        "Open follow-up reminder",
+        "Choose Custom day & time",
+        "Choose Saturday and 18:30",
+        "Save reminder"
+      ],
+      "expected": [
+        "Closed status is clear",
+        "App offers an available alternate or a reminder path",
+        "Reminder preview names selected station, Saturday, and 18:30",
+        "Reminder is enabled and remains in local browser storage"
+      ],
+      "pass_criteria": [
+        "Saved reminder preview matches chosen day, time, and station"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "OPS-01",
+      "role": "operator",
+      "persona_fixture": "Proxy operator simulation; not a real staff participant",
+      "title": "Identify the full station and pending issue",
+      "preconditions": [
+        "Metro Plaza Exit is Full at 40/40",
+        "ISS-101 is open"
+      ],
+      "steps": [
+        "Switch to Operator view",
+        "Review dashboard KPIs",
+        "Locate Metro Plaza Exit",
+        "Filter issues to Open"
+      ],
+      "expected": [
+        "Dashboard shows four pilot points",
+        "Dashboard shows Metro Plaza Exit as Full",
+        "Open issues count includes ISS-101",
+        "Open filter shows unresolved reports only"
+      ],
+      "pass_criteria": [
+        "Operator can correctly identify the full point and outstanding issue"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "OPS-02",
+      "role": "operator",
+      "persona_fixture": "Proxy operator simulation; not a real staff participant",
+      "title": "Log collection and reopen Metro Plaza Exit",
+      "preconditions": [
+        "Metro Plaza Exit is Full at 40/40"
+      ],
+      "steps": [
+        "In Operator view, click Log Collection (0%) for Metro Plaza Exit",
+        "Review capacity and status",
+        "Switch to User view and inspect Metro Plaza Exit"
+      ],
+      "expected": [
+        "Capacity changes to 0/40",
+        "Station status becomes Open",
+        "Customer view reflects Open availability"
+      ],
+      "pass_criteria": [
+        "Collection action updates the shared station state in both views"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "OPS-03",
+      "role": "operator",
+      "persona_fixture": "Proxy operator simulation; not a real staff participant",
+      "title": "Resolve the initial overflow issue",
+      "preconditions": [
+        "ISS-101 is unresolved"
+      ],
+      "steps": [
+        "Open Operator view",
+        "Find ISS-101 under Open issues",
+        "Mark it Resolved",
+        "Switch between Open, Done, and All filters"
+      ],
+      "expected": [
+        "ISS-101 changes to Resolved",
+        "Open issue count decreases by one",
+        "Done filter includes ISS-101",
+        "All filter includes both open and resolved reports"
+      ],
+      "pass_criteria": [
+        "Issue resolution and all filter counts are consistent"
+      ],
+      "data_classification": "simulated functional test case"
+    },
+    {
+      "id": "EDGE-01",
+      "role": "customer",
+      "persona_fixture": "Multi-container household errand",
+      "title": "Respect remaining capacity for quantity selection",
+      "preconditions": [
+        "Use an isolated browser state with a station at 38/40"
+      ],
+      "steps": [
+        "Open that station",
+        "Select quantity 5",
+        "Inspect quantity maximum and capacity preview",
+        "Complete preparation checks and submit if permitted"
+      ],
+      "expected": [
+        "Quantity cannot exceed remaining free slots",
+        "Capacity never exceeds maxCapacity",
+        "A resulting full station is shown as Full when it reaches 40/40"
+      ],
+      "pass_criteria": [
+        "No over-capacity state can be produced"
+      ],
+      "data_classification": "simulated boundary test"
+    }
+  ]
+}

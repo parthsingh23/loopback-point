@@ -73,11 +73,11 @@ export function Navbar({
             <Recycle className="h-5 w-5" />
           </span>
           <span className="flex flex-col leading-tight">
-            <span className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
+            <span className="flex items-center gap-2 whitespace-nowrap">
+              <span className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">
                 LoopBack Point
               </span>
-              <span className="rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-teal-700">
+              <span className="hidden rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[10px] font-bold tracking-wider text-teal-700 sm:inline-flex">
                 DEMO
               </span>
             </span>
