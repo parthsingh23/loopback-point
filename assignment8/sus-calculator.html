@@ -149,6 +149,14 @@
           <tbody id="susBody"></tbody>
           <tfoot>
             <tr>
+              <th colspan="2">Questionnaire Status</th>
+              <th class="num" id="pstatus0" style="font-weight:600;color:#64748b;">Empty</th>
+              <th class="num" id="pstatus1" style="font-weight:600;color:#64748b;">Empty</th>
+              <th class="num" id="pstatus2" style="font-weight:600;color:#64748b;">Empty</th>
+              <th class="num" id="pstatus3" style="font-weight:600;color:#64748b;">Empty</th>
+              <th class="num" id="pstatus4" style="font-weight:600;color:#64748b;">Empty</th>
+            </tr>
+            <tr>
               <th colspan="2">Individual SUS Score (out of 100)</th>
               <th class="num" id="score0">—</th>
               <th class="num" id="score1">—</th>
@@ -182,7 +190,7 @@
           <div id="statusBadge" class="badge warn" style="margin-top:10px;font-size:13px;">Enter 3–5 complete sheets</div>
         </div>
       </div>
-      <pre id="mdOut">Complete at least one participant column to generate a Markdown table for your report.</pre>
+      <pre id="mdOut">Complete at least 3 participant columns (actual participant responses) to generate a reportable SUS average and Markdown table.</pre>
     </div>
   </div>
 
@@ -217,35 +225,66 @@
       for (let p = 0; p < 5; p++) {
         labels.push((document.getElementById(`name${p}`).value || `P${p + 1}`).trim());
         let sum = 0;
-        let complete = true;
+        let answered = 0;
+        let validCount = 0;
         for (let i = 0; i < 10; i++) {
-          const val = Number(document.getElementById(`r_${p}_${i}`).value);
-          if (!Number.isInteger(val) || val < 1 || val > 5) {
-            complete = false;
-            break;
+          const raw = document.getElementById(`r_${p}_${i}`).value.trim();
+          if (raw !== "") {
+            answered++;
+            const val = Number(raw);
+            if (Number.isInteger(val) && val >= 1 && val <= 5) {
+              validCount++;
+              sum += (i % 2 === 0) ? (val - 1) : (5 - val);
+            }
           }
-          sum += (i % 2 === 0) ? (val - 1) : (5 - val);
         }
+        const statusCell = document.getElementById(`pstatus${p}`);
         const cell = document.getElementById(`score${p}`);
-        if (complete) {
+        if (validCount === 10) {
           const score = +(sum * 2.5).toFixed(1);
           cell.textContent = score.toFixed(1);
+          statusCell.textContent = "Complete";
+          statusCell.style.color = "#059669";
           scores.push({ p, score });
+        } else if (answered === 0) {
+          cell.textContent = "—";
+          statusCell.textContent = "Empty";
+          statusCell.style.color = "#64748b";
         } else {
           cell.textContent = "—";
+          statusCell.textContent = `Incomplete (${validCount}/10)`;
+          statusCell.style.color = "#d97706";
         }
       }
 
-      document.getElementById("countVal").textContent = scores.length;
+      document.getElementById("countVal").textContent = `${scores.length} / 3–5`;
       const avgEl = document.getElementById("avgVal");
       const badge = document.getElementById("statusBadge");
 
-      if (scores.length === 0) {
-        avgEl.textContent = "—";
+      const header = `| No. | Statement | ${labels.join(" | ")} |`;
+      const sep = `| --- | --- | ${labels.map(() => "---").join(" | ")} |`;
+      const rows = STATEMENTS.map((s, i) => {
+        const vals = [0, 1, 2, 3, 4].map((p) => document.getElementById(`r_${p}_${i}`).value || " ");
+        return `| ${i + 1} | ${s} | ${vals.join(" | ")} |`;
+      });
+      const scoreRow = `| **SUS** | **Score (/100)** | ${[0, 1, 2, 3, 4].map((p) => document.getElementById(`score${p}`).textContent).join(" | ")} |`;
+
+      if (scores.length < 3) {
+        avgEl.textContent = "Pending";
         badge.className = "badge warn";
-        badge.textContent = "Enter 3–5 complete sheets";
+        badge.textContent = `Need ${3 - scores.length} more complete sheet${3 - scores.length === 1 ? "" : "s"} (min. 3 required)`;
         document.getElementById("mdOut").textContent =
-          "Complete at least one participant column to generate a Markdown table for your report.";
+          scores.length === 0
+            ? "Complete at least 3 participant columns (actual participant responses) to generate a reportable SUS average and Markdown table."
+            : [
+                header,
+                sep,
+                ...rows,
+                scoreRow,
+                "",
+                `**Reportable Average SUS Score:** Pending (${scores.length} of minimum 3 complete questionnaires entered).`,
+                "Note: Do not report a final average with fewer than 3 actual participant responses.",
+              ].join("\n");
         return;
       }
 
@@ -263,15 +302,15 @@
         badge.textContent = "Below average (<68) — Build Version 2";
       }
 
-      const header = `| No. | Statement | ${labels.join(" | ")} |`;
-      const sep = `| --- | --- | ${labels.map(() => "---").join(" | ")} |`;
-      const rows = STATEMENTS.map((s, i) => {
-        const vals = [0, 1, 2, 3, 4].map((p) => document.getElementById(`r_${p}_${i}`).value || " ");
-        return `| ${i + 1} | ${s} | ${vals.join(" | ")} |`;
-      });
-      const scoreRow = `| **SUS** | **Score (/100)** | ${[0, 1, 2, 3, 4].map((p) => document.getElementById(`score${p}`).textContent).join(" | ")} |`;
       document.getElementById("mdOut").textContent =
-        [header, sep, ...rows, scoreRow, "", `**Average SUS Score:** ${avg.toFixed(1)} / 100 (${scores.length} participants)`].join("\n");
+        [
+          header,
+          sep,
+          ...rows,
+          scoreRow,
+          "",
+          `**Average SUS Score:** ${avg.toFixed(1)} / 100 (${scores.length} actual participant responses — ensure entries are not synthetic QA vectors).`,
+        ].join("\n");
     }
 
     document.querySelectorAll("input").forEach((el) => el.addEventListener("input", recalc));

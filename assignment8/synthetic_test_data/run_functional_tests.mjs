@@ -113,6 +113,10 @@ runCheck("AUDIT-03", "fixture", "sus-calculator.html formula matches QA arithmet
     susHtml.includes("sum += (i % 2 === 0) ? (val - 1) : (5 - val);"),
     "Unexpected SUS odd/even formula in sus-calculator.html",
   );
+  assert.ok(
+    susHtml.includes("if (scores.length < 3)"),
+    "Missing minimum 3-participant guard in sus-calculator.html",
+  );
   assert.ok(susHtml.includes("sum * 2.5"), "Missing 2.5 multiplier");
   for (const fx of susQaFile.fixtures) {
     assert.equal(fx.ratings.length, 10);

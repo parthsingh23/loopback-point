@@ -57,7 +57,7 @@ Those duplicated test implementations have been **removed** and replaced with a 
 | **Fixture & calculator audits** | `node assignment8/synthetic_test_data/run_functional_tests.mjs` | 3 | 3 | 0 | 0 |
 | **Static type check** | `npm.cmd run typecheck` (`tsc --noEmit`) | 1 | 1 | 0 | 0 |
 | **Production build** | `npm.cmd run build` (`next build`) | 1 | 1 | 0 | 0 |
-| **Automated browser E2E tests** | Not installed (no Playwright/Cypress) | 0 | 0 | 0 | 9 scenarios pending manual browser verification |
+| **Automated browser CDP smoke checks** | Headless Microsoft Edge (1280×920) | 7 | 7 | 0 | Mobile viewport & keyboard focus audit pending |
 
 ---
 
@@ -69,7 +69,7 @@ Those duplicated test implementations have been **removed** and replaced with a 
 |---|---|---|---|
 | `AUDIT-01` | `STORAGE_KEY` and `seed_state.json` match `AppState` shape | **PASS** | `loopback_point_prototype_v2`; all keys match `createInitialState()`, `DEFAULT_STATIONS`, and `DEFAULT_ISSUES`. |
 | `AUDIT-02` | `test_scenarios.json` contains all 9 required scenarios | **PASS** | `CUST-01`–`CUST-05`, `OPS-01`–`OPS-03`, `EDGE-01` present. |
-| `AUDIT-03` | `sus-calculator.html` formula matches `sus_demo_responses.json` QA vectors | **PASS** | Confirmed odd (`rating - 1`), even (`5 - rating`), `* 2.5`; vectors match `75.0`, `60.0`, `70.0`, `92.5`. *QA arithmetic only — not participant scores.* |
+| `AUDIT-03` | `sus-calculator.html` formula matches `sus_demo_responses.json` QA vectors & enforces min. 3 sheets | **PASS** | Confirmed odd (`rating - 1`), even (`5 - rating`), `* 2.5`; vectors match `75.0`, `60.0`, `70.0`, `92.5`; confirmed `if (scores.length < 3)` blocks premature reportable averages. *QA arithmetic only — not participant scores.* |
 
 ### Direct Production-Logic Tests (`[production]`)
 
@@ -91,21 +91,25 @@ Those duplicated test implementations have been **removed** and replaced with a 
 
 ---
 
-## 6. Known Nuances
+## 6. Known Nuances & Findings
 
 1. **Mutually exclusive Discover filter tabs (`CUST-01` wording):** `All Points`, `Open Now`, and `On My Route` remain single-select tabs in `DiscoverScreen`.
-2. **Node module-type warning:** Running `run_functional_tests.mjs` emits a non-fatal `MODULE_TYPELESS_PACKAGE_JSON` warning when importing `.ts` files because `package.json` omits `"type": "module"`.
-3. **Browser E2E not installed:** Existing `package.json` has no Playwright/Cypress dependency. Installing a browser framework is unnecessary right now for pure logic validation, so interactive UI checks remain explicitly marked pending.
+2. **Alternate station ranking (`src/lib/stations.ts`):** `findAlternateOpenStation` returns the first open non-excluded entry in the `stations` array rather than sorting by numeric distance.
+3. **SUS calculator minimum participant guard (Fixed):** `assignment8/sus-calculator.html` now displays per-participant `Empty` / `Incomplete (X/10)` / `Complete` status and withholds the reportable average until at least 3 complete questionnaires are entered.
+4. **Node module-type warning:** Running `run_functional_tests.mjs` emits a non-fatal `MODULE_TYPELESS_PACKAGE_JSON` warning when importing `.ts` files because `package.json` omits `"type": "module"`.
+5. **Captured screenshots (`assignment8/screenshots/`):** Genuine headless Edge screenshots captured at `1280×920` — `V1-01-discover.png`, `V1-02-station.png` (from `https://loopbackpoint.vercel.app/`), and `V2-01-discover.png` through `V2-06-operator.png` (from local `assignment8` build).
+6. **CDP check note on `V2-05-reminder.png`:** An initial case-sensitive assertion checked `"Saved & Active"` while the UI renders CSS uppercase `"SAVED & ACTIVE"`; visual inspection of `V2-05-reminder.png` confirmed `SAVED & ACTIVE` with `Saturday` at `18:30` near `Central Market Grocery`.
 
 ---
 
 ## 7. Remaining Manual Verification & Academic Requirements
 
 ### Manual Browser Verification
-Run `npm.cmd run dev` on `assignment8` and verify in `http://localhost:3000`:
-- `localStorage` persistence under `loopback_point_prototype_v2` across page refresh (`CUST-01`, `CUST-05`).
-- Inline error/disabled-action banners, toast notifications, responsive mobile layout, and keyboard focus states.
-- Genuine **Before (V1)** screenshots from `main` / `https://loopbackpoint.vercel.app/` and **After (V2)** screenshots from `assignment8`.
+- Mobile viewport responsiveness (e.g., `390×844`) and keyboard tab/focus visibility across all 5 screens.
+- Unaccepted-container (`Single-use Box` / `Un-rinsed Container`) screenshot verification if desired.
+
+### Final Deliverable
+- **`assignment8/ASSIGNMENT_8_FINAL_REPORT.docx`** — Prepared OOXML Word document embedding all 8 genuine screenshots, Q1–Q4 structure, synthetic walkthrough worksheets (`SIM-01`–`SIM-04`), SUS QA validation, V1 vs V2 comparison, and explicit academic integrity notices.
 
 ### Real Human Participant Evidence (Still Pending)
-The participant sections in `ASSIGNMENT_8_REPORT_TEMPLATE.md` and `ASSIGNMENT_8_REPORT_WORD_READY.html` intentionally remain unfilled placeholders (Q2 roster, Q3 observer worksheets/quotes/findings, Q4 real SUS ratings/average, and Q4 Before/After screenshots).
+The participant sections intentionally remain unfilled placeholders (Q2 roster, Q3 observer worksheets/quotes/findings, Q4 real SUS ratings/average).
