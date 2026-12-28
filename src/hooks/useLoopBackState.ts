@@ -164,10 +164,25 @@ export function useLoopBackState() {
   const submitDropOff = useCallback(() => {
     setState((prev) => {
       const target = getStation(prev.stations, prev.selectedStationId);
+      const eff = prev.simulateFull ? "full" : getEffectiveStatus(target);
       const item =
         CONTAINER_OPTIONS.find((c) => c.id === prev.selectedContainerId) ??
         CONTAINER_OPTIONS[0];
-      const remaining = Math.max(1, target.maxCapacity - target.capacity);
+      const allPrepChecked =
+        prev.prepChecks.empty && prev.prepChecks.lid && prev.prepChecks.label;
+
+      if (
+        eff === "full" ||
+        eff === "closed" ||
+        !item.accepted ||
+        !allPrepChecked
+      ) {
+        return prev;
+      }
+
+      const remaining = target.maxCapacity - target.capacity;
+      if (remaining <= 0) return prev;
+
       const qty = Math.max(1, Math.min(prev.returnQuantity, remaining));
       const nextCapacity = Math.min(target.maxCapacity, target.capacity + qty);
       const nextStatus =
