@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>LoopBack Point — Pitch Workshop (Assignment 8)</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: "Segoe UI", Calibri, system-ui, -apple-system, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      background: #f8fafc;
+      padding: 48px 60px 44px;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide:last-child { page-break-after: auto; }
+    .slide.dark {
+      background: linear-gradient(135deg, #042f2e 0%, #0f766e 55%, #0f172a 100%);
+      color: #ffffff;
+    }
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0f766e;
+      margin-bottom: 8px;
+    }
+    .dark .eyebrow { color: #5eead4; }
+    h1 {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .dark h2 { color: #ffffff; }
+    .lead {
+      font-size: 19px;
+      color: #475569;
+      line-height: 1.4;
+    }
+    .dark .lead { color: #ccfbf1; }
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .card.teal {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+    .card.amber {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .card.rose {
+      background: #fff1f2;
+      border-color: #fecdd3;
+    }
+    .card.dark-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .card.teal h3 { color: #115e59; }
+    .card.amber h3 { color: #92400e; }
+    .card.rose h3 { color: #9f1239; }
+    .card.dark-card h3 { color: #5eead4; }
+    .card p, .card li {
+      font-size: 15.5px;
+      line-height: 1.48;
+      color: #334155;
+    }
+    .card.dark-card p, .card.dark-card li { color: #e2e8f0; }
+    ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    ul.clean li { padding-left: 20px; position: relative; }
+    ul.clean li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: #0f766e;
+      font-weight: 900;
+    }
+    .dark ul.clean li::before { color: #5eead4; }
+    .stat-num {
+      font-size: 46px;
+      font-weight: 900;
+      color: #0f766e;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-note {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    th {
+      background: #0f766e;
+      color: #ffffff;
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid #e2e8f0;
+      color: #1e293b;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    tr.highlight td { background: #f0fdfa; font-weight: 600; color: #115e59; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .badge.teal { background: #ccfbf1; color: #115e59; }
+    .badge.amber { background: #fef3c7; color: #92400e; }
+    .badge.emerald { background: #d1fae5; color: #065f46; }
+    .badge.rose { background: #ffe4e6; color: #9f1239; }
+    .shot-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .shot-card img {
+      width: 100%;
+      height: 206px;
+      object-fit: contain;
+      object-position: center;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .shot-cap {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .shot-sub {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 400;
+    }
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .jstep {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+    .jstep.pain {
+      background: #fff1f2;
+      border: 2px solid #e11d48;
+    }
+    .jnum {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #0f766e;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .jstep.pain .jnum { background: #e11d48; }
+    .jstep h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .jstep p { font-size: 13px; color: #475569; line-height: 1.38; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 12px;
+    }
+    .dark .footer {
+      color: #99f6e4;
+      border-top-color: rgba(255, 255, 255, 0.2);
+    }
+    .tag-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill-dark {
+      background: rgba(94, 234, 212, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      color: #ccfbf1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .team-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .team-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .team-chip strong { display: block; font-size: 15px; color: #ffffff; }
+    .team-chip span { font-size: 12.5px; color: #99f6e4; }
+    .flow-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: OPENING -->
+  <section class="slide dark">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="pill-dark">Design Thinking Programme · Assignment 8 · Pitch Workshop</span>
+      <span class="pill-dark">Techno India University, West Bengal</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:22px;">
+      <div>
+        <p class="eyebrow" style="font-size:14px;">Neighborhood Reusable Packaging Return Network</p>
+        <h1>LoopBack Point</h1>
+      </div>
+      <p class="lead" style="font-size:23px;max-width:860px;line-height:1.42;">
+        People want to return reusable food and grocery containers—but only if dropping them off fits their everyday route.
+        <strong>LoopBack Point</strong> turns returning into a quick stop instead of a separate chore.
+      </p>
+      <div class="tag-row">
+        <span class="pill-dark">No app download</span>
+        <span class="pill-dark">No login required</span>
+        <span class="pill-dark">Live capacity &amp; recovery</span>
+        <span class="pill-dark">Named site operator</span>
+      </div>
+      <div class="team-bar">
+        <div class="team-chip"><strong>Ankita Mondal</strong><span>ID: 251001001068</span></div>
+        <div class="team-chip"><strong>Adwitiya Biswas</strong><span>ID: 251001001067</span></div>
+        <div class="team-chip"><strong>Hrishove Das</strong><span>ID: 251001001052</span></div>
+        <div class="team-chip"><strong>Parth Singh</strong><span>ID: 251001001079</span></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Live Prototype: loopbackpoint.vercel.app</span>
+      <span>Slide 1 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">01 · The Problem</p>
+      <h2>Returning reusable packaging feels like a separate chore</h2>
+      <p class="lead">Who faces it, when it happens, and what goes wrong when return points don't fit daily life.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge teal" style="margin-bottom:10px;">Who</span>
+          <h3>Everyday shoppers &amp; commuters</h3>
+          <p>Students, office commuters, and households who receive takeaway meals or groceries in reusable containers and are expected to return them after use.</p>
+        </div>
+        <div class="card amber">
+          <span class="badge amber" style="margin-bottom:10px;">When</span>
+          <h3>After the meal or grocery trip</h3>
+          <p>Once a container is emptied and rinsed, returning it requires remembering to carry it out, checking accepted types, and visiting an open drop-off point.</p>
+        </div>
+        <div class="card rose">
+          <span class="badge rose" style="margin-bottom:10px;">Consequence</span>
+          <h3>Delayed returns &amp; system friction</h3>
+          <p>Empty containers pile up at home, users make wasted trips to full or closed bins, and operators lose inventory or receive wrong/un-rinsed items.</p>
+        </div>
+      </div>
+
+      <div class="card" style="background:#0f172a;color:#fff;border:none;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+        <div>
+          <p style="font-size:12px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#5eead4;margin-bottom:6px;">Core Problem Statement (Carried from Assessments 5–7)</p>
+          <p style="font-size:18px;color:#f8fafc;line-height:1.4;">"People who receive reusable food or grocery packaging delay returning it when the return point is inconvenient or does not fit their everyday route—making return feel like a separate task."</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck</span>
+      <span>Slide 2 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: EVIDENCE -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">02 · Evidence &amp; Evaluation Basis</p>
+      <h2>What our project evidence actually shows—honestly separated</h2>
+      <p class="lead">Every number below cites its exact repository source; unmeasured claims are explicitly marked as hypotheses.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-4">
+        <div class="card teal">
+          <div class="stat-num">4.45<span style="font-size:22px;">/5</span></div>
+          <div class="stat-label">DFV Concept Score</div>
+          <div class="stat-note">Team matrix (Sub. 5): Desirability 5, Feasibility 4, Viability 4. Preliminary estimate.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">16<span style="font-size:22px;">/16</span></div>
+          <div class="stat-label">Automated Checks</div>
+          <div class="stat-note">13 direct production-logic tests + 3 fixture/SUS audits (Assig. 7 test report).</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">12<span style="font-size:22px;">/12</span></div>
+          <div class="stat-label">Browser Checks</div>
+          <div class="stat-note">7 desktop (1280×920) + 5 mobile (390×844) checks; 0 px horizontal overflow.</div>
+        </div>
+        <div class="card amber">
+          <div class="stat-num" style="color:#b45309;">0</div>
+          <div class="stat-label">Real Users Logged</div>
+          <div class="stat-note">No recruited human interviews or SUS scores yet — pending pilot validation.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Verified from Project Work</h3>
+          <ul class="clean">
+            <li><strong>Structured concept comparison (Submission 5):</strong> 5 mandatory hard gates defined (safe intake, permitted placement, named owner, clear signage, privacy/no-app).</li>
+            <li><strong>Working two-role web prototype (Submissions 6–7):</strong> Customer drop-off and Operator dashboard stay synchronized in real time via shared transition logic.</li>
+            <li><strong>Mobile &amp; keyboard audit (Assignment 7):</strong> Fixed 4 real usability/touch-target issues at 390×844; 46 Tab steps with visible focus rings.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>Deliberate Transparency (Not Yet Measured)</h3>
+          <ul class="clean">
+            <li>No percentage claims about waste reduction or return-rate lift are made without field pilot data.</li>
+            <li>Synthetic fixtures (<code>SIM-01</code>–<code>SIM-04</code>) and SUS QA vectors (<code>QA-SUS-01</code>–<code>04</code>) verify software logic only—not human opinions.</li>
+            <li>Next validation step: run Q1–Q4 usability test with <strong>3–5 non-team participants</strong> and a live 1-site pilot.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Sources: Submission 5 DFV Matrix · Assignment 7 TEST_EXECUTION_REPORT.md · Live Prototype Audit</span>
+      <span>Slide 3 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: USER & JOURNEY -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">03 · Users &amp; Journey</p>
+      <h2>Primary users, stakeholders &amp; where returns break down</h2>
+      <p class="lead">Built around personas Sima and Ram plus the site operator who keeps each station reliable.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-3">
+        <div class="card teal">
+          <h3>Sima · Regular Shopper</h3>
+          <p><strong>Goal:</strong> Return multiple rinsed bowls during her usual grocery trip without installing an app or creating an account.</p>
+        </div>
+        <div class="card">
+          <h3>Ram · Busy Commuter</h3>
+          <p><strong>Goal:</strong> Quickly confirm container rules, drop off on the way past transit, and avoid wasted trips to a full bin.</p>
+        </div>
+        <div class="card">
+          <h3>Key Stakeholders</h3>
+          <p><strong>Site Operator</strong> (store/campus desk), <strong>Collection Staff</strong> (empties bins), and <strong>Packaging Provider</strong> (sanitizes &amp; recirculates).</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow" style="margin-bottom:10px;">Where the Current Return Journey Gets Difficult</p>
+        <div class="journey">
+          <div class="jstep">
+            <div class="jnum">1</div>
+            <h4>Finish &amp; Rinse</h4>
+            <p>User empties meal bowl or grocery container at home.</p>
+          </div>
+          <div class="jstep pain">
+            <div class="jnum">2</div>
+            <h4>Forget / Delay</h4>
+            <p><strong>Pain point:</strong> Easy to forget without a routine cue.</p>
+          </div>
+          <div class="jstep pain">
+            <div class="jnum">3</div>
+            <h4>Off-Route Trip</h4>
+            <p><strong>Pain point:</strong> Return point adds detour &amp; carrying burden.</p>
+          </div>
+          <div class="jstep pain">
+            <div class="jnum">4</div>
+            <h4>Unclear Rules / Full</h4>
+            <p><strong>Pain point:</strong> Don't know what fits—or arrive to a full/closed bin.</p>
+          </div>
+          <div class="jstep">
+            <div class="jnum">5</div>
+            <h4>Drop-Off / Drop-Out</h4>
+            <p>Frustrated users abandon return or discard packaging.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck</span>
+      <span>Slide 4 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: SOLUTION -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">04 · Proposed Solution</p>
+      <h2>LoopBack Point: convenient return stations on existing routes</h2>
+      <p class="lead">One physical network paired with a lightweight, zero-login web guide and an operator dashboard.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>Customer Experience (Zero Login)</h3>
+          <ul class="clean">
+            <li><strong>On-route discovery:</strong> Filter by status, route, search, or accepted packaging before walking over.</li>
+            <li><strong>Clear rules &amp; multi-item drop-off:</strong> Blocks disposable/un-rinsed items, confirms 3 hygiene checks, and logs 1–5 containers at once.</li>
+            <li><strong>No dead ends:</strong> Full or closed stations route to an open alternate point and accept an issue report with an <code>ISS-*</code> reference.</li>
+            <li><strong>Optional opt-in reminders:</strong> Pair returns with a grocery trip or custom day/time—stored privately in the browser.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Site Operator Dashboard (Reliability)</h3>
+          <ul class="clean">
+            <li><strong>Live KPI overview:</strong> Shows total pilot points, open bins, full bins, and unresolved user reports at a glance.</li>
+            <li><strong>One-click collection reset:</strong> <em>Log Collection (0%)</em> empties a full bin and immediately reopens it in the customer view.</li>
+            <li><strong>Status controls:</strong> Toggle stations between <em>Open</em>, <em>Full</em>, and <em>Closed</em> to prevent wasted trips.</li>
+            <li><strong>Issue triage:</strong> Filter incoming reports (<em>Open / Done / All</em>) and mark resolved once inspected.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px 24px;display:flex;justify-content:space-around;align-items:center;text-align:center;">
+        <div><strong style="color:#0f766e;font-size:15px;">1. Discover</strong><div style="font-size:13px;color:#475569;">Find open on-route point</div></div>
+        <div style="color:#94a3b8;font-size:20px;">→</div>
+        <div><strong style="color:#0f766e;font-size:15px;">2. Check &amp; Prep</strong><div style="font-size:13px;color:#475569;">Verify item, qty &amp; rinse</div></div>
+        <div style="color:#94a3b8;font-size:20px;">→</div>
+        <div><strong style="color:#0f766e;font-size:15px;">3. Confirm / Recover</strong><div style="font-size:13px;color:#475569;">Receipt code or alternate</div></div>
+        <div style="color:#94a3b8;font-size:20px;">→</div>
+        <div><strong style="color:#0f766e;font-size:15px;">4. Optional Reminder</strong><div style="font-size:13px;color:#475569;">Tie to next errand</div></div>
+        <div style="color:#94a3b8;font-size:20px;">→</div>
+        <div><strong style="color:#0f766e;font-size:15px;">5. Operator Sync</strong><div style="font-size:13px;color:#475569;">Empty &amp; resolve reports</div></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck</span>
+      <span>Slide 5 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: USP & ALTERNATIVES -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">05 · USP &amp; Alternatives</p>
+      <h2>Why choose LoopBack Point over other return options?</h2>
+      <p class="lead">Specific operational advantage compared with concepts evaluated in Submission 5.</p>
+    </div>
+
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">Option Compared</th>
+            <th style="width:14%;">DFV Score*</th>
+            <th style="width:30%;">Main Strength</th>
+            <th style="width:32%;">Key Limitation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>LoopBack Point (Selected)</strong><br /><span class="badge emerald" style="margin-top:4px;">On-route station + guide</span></td>
+            <td><strong>4.45 / 5</strong></td>
+            <td>Combines a nearby physical drop-off with clear signage, recovery routing, operator ownership &amp; opt-in reminders.</td>
+            <td>Requires host-site permission and scheduled collection to avoid overflow.</td>
+          </tr>
+          <tr>
+            <td><strong>Next-Delivery Handback</strong></td>
+            <td>3.45 / 5</td>
+            <td>Zero separate trip for frequent delivery users.</td>
+            <td>Excludes walk-in/infrequent users; adds staff handling &amp; hygiene coordination time.</td>
+          </tr>
+          <tr>
+            <td><strong>Digital Guide Only</strong></td>
+            <td>4.10 / 5</td>
+            <td>Very low cost; central info updates &amp; reminders.</td>
+            <td>Cannot shorten physical distance or prevent a full bin without a physical network &amp; operator.</td>
+          </tr>
+          <tr>
+            <td><strong>Status Quo (Unstructured / Dispose)</strong></td>
+            <td>—</td>
+            <td>No setup effort required by user or store.</td>
+            <td>Leads to delayed returns, wasted trips, or reusable packaging ending up in waste.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3">
+        <div class="card teal">
+          <h3>USP 1 · Fits Existing Trips</h3>
+          <p>Placed at places users already visit (grocery entrance, campus gate, transit exit) to cut detour friction.</p>
+        </div>
+        <div class="card teal">
+          <h3>USP 2 · Privacy-First Access</h3>
+          <p>Works directly in any browser—no app download, login, phone number, or personal profile needed to return.</p>
+        </div>
+        <div class="card teal">
+          <h3>USP 3 · Built-In Failure Recovery</h3>
+          <p>Never fakes acceptance when full or closed—immediately offers an open alternate and live operator reporting.</p>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#64748b;">*Weighted DFV scores from Submission 5 team matrix: (Desirability × 0.45) + (Feasibility × 0.30) + (Viability × 0.25). Preliminary estimates pending field validation.</p>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck</span>
+      <span>Slide 6 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PROTOTYPE (ONE COMPLETE USER FLOW) -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">06 · Working Prototype (Main User Task)</p>
+      <h2>One complete return journey — from discovery to recovery</h2>
+      <p class="lead">Real screenshots captured from our live Next.js Version 2 build (no mockups or illustrations).</p>
+    </div>
+
+    <div class="content">
+      <div class="flow-strip">
+        <div class="shot-card">
+          <img src="../assignment7/screenshots/V2-01-discover.png" alt="V2 Discover Screen" />
+          <div class="shot-cap">
+            <span>1. Discover &amp; Filter</span>
+            <span class="shot-sub">Search, status tabs &amp; accepted-item filter</span>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="../assignment7/screenshots/V2-02-station.png" alt="V2 Station Check Screen" />
+          <div class="shot-cap">
+            <span>2. Check Rules &amp; Quantity</span>
+            <span class="shot-sub">Eligibility, 1–5 stepper &amp; 3-item checklist</span>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="../assignment7/screenshots/V2-03-multi-container.png" alt="V2 Return Accepted Screen" />
+          <div class="shot-cap">
+            <span>3. Confirmed Receipt &amp; History</span>
+            <span class="shot-sub">2 × Bowl logged (24/40) · Ref LB-2653</span>
+          </div>
+        </div>
+        <div class="shot-card">
+          <img src="../assignment7/screenshots/V2-04-recovery.png" alt="V2 Full Station Recovery Screen" />
+          <div class="shot-cap">
+            <span>4. Full-Station Recovery</span>
+            <span class="shot-sub">Alternate point + ISS-561 report card</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Try live: https://loopbackpoint.vercel.app/ · Also includes Reminders &amp; Operator Dashboard</span>
+      <span>Slide 7 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: TESTING & LEARNING -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">07 · Testing &amp; Learning</p>
+      <h2>What we verified vs what still needs real user testing</h2>
+      <p class="lead">Strict separation between completed technical verification and upcoming human usability research.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-3">
+        <div class="card teal">
+          <span class="badge emerald" style="margin-bottom:10px;">Completed · Software</span>
+          <h3>Technical &amp; UI Audits</h3>
+          <ul class="clean">
+            <li><strong>16 / 16</strong> automated checks passed (13 direct production-logic tests + 3 fixture/SUS audits).</li>
+            <li><strong>7 / 7</strong> desktop (1280×920) &amp; <strong>5 / 5</strong> mobile (390×844) browser checks passed (0 px overflow).</li>
+            <li><strong>46 Tab steps</strong> checked: visible focus rings, Shift+Tab reverse, accessible names on tested controls.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge teal" style="margin-bottom:10px;">Changed · V1 → V2</span>
+          <h3>Improvements Built</h3>
+          <ul class="clean">
+            <li>Multi-container stepper (1–5) + live slot preview.</li>
+            <li>Opt-in prep checklist + <em>Confirm all 3</em> + inline disabled hint.</li>
+            <li>Discover search, accepted-item filter &amp; <em>Preferred Day</em> reminder picker.</li>
+            <li>Persistent <code>ISS-*</code> confirmation, session receipt log &amp; Operator issue filters.</li>
+            <li>Mobile navbar, toast &amp; touch-target fixes (36×36 stepper, 107×29 resolve).</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <span class="badge amber" style="margin-bottom:10px;">Pending · Human Users</span>
+          <h3>Still to Test</h3>
+          <ul class="clean">
+            <li><strong>3–5 real participants</strong> (non-team) using Q1–Q4 worksheets &amp; exact quotes.</li>
+            <li>Actual measured <strong>SUS score</strong> (calculator now blocks average until ≥3 sheets complete).</li>
+            <li>Full WCAG 2.1 AA, screen-reader &amp; exhaustive Enter/Space testing.</li>
+            <li>Distance-ranked alternate lookup &amp; combinable Discover filters.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px 24px;background:#f1f5f9;border-color:#cbd5e1;">
+        <p style="font-size:14px;color:#1e293b;"><strong>Key Engineering Learning:</strong> Extracting pure shared transition logic (<code>src/lib/loopbackTransitions.ts</code>) eliminated duplicated test helpers and added a defensive state guard preventing drop-offs on full/closed stations even if triggered programmatically.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck · Source: assignment7/synthetic_test_data/TEST_EXECUTION_REPORT.md</span>
+      <span>Slide 8 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: MARKET & MODEL -->
+  <section class="slide">
+    <div>
+      <p class="eyebrow">08 · Market &amp; Operating Model</p>
+      <h2>Reachable pilot market &amp; key sustainability assumptions</h2>
+      <p class="lead">Designed to start lean at one partner site before scaling—all business figures below are pilot hypotheses.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Who Uses vs Who Hosts / Pays</h3>
+          <ul class="clean">
+            <li><strong>End Users (Free):</strong> Students, shoppers &amp; commuters returning stamped reusable containers—never charged to return.</li>
+            <li><strong>Site Hosts (Value: Foot Traffic &amp; Sustainability):</strong> University campuses, neighborhood grocery stores, canteens, and transit kiosks hosting a station.</li>
+            <li><strong>Paying / Sponsoring Customers (Assumption):</strong> Reusable packaging providers, food-service brands, or campus sustainability budgets covering bin placement and collection logistics.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>Reachable First Pilot Scope</h3>
+          <ul class="clean">
+            <li><strong>Phase 1 (Campus Pilot):</strong> 1–4 sites modeled in prototype (grocery desk, campus gate, transit exit, hostel lobby).</li>
+            <li><strong>Phase 2 (Neighborhood Cluster):</strong> Expand along high-frequency grocery &amp; commuter corridors once collection cadence is proven.</li>
+            <li><strong>Low software cost:</strong> Lightweight web app (no app-store fees or mandatory backend for basic QR guide).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card amber">
+        <h3>Critical Business &amp; Operational Assumptions to Validate (Not Proven Yet)</h3>
+        <div class="grid-3" style="margin-top:8px;">
+          <div>
+            <p style="font-weight:700;color:#92400e;margin-bottom:4px;">1. Host Willingness</p>
+            <p style="font-size:14px;">Partner stores/campuses will spare counter or lobby floor space and assign a staff contact.</p>
+          </div>
+          <div>
+            <p style="font-weight:700;color:#92400e;margin-bottom:4px;">2. Collection Economics</p>
+            <p style="font-size:14px;">Scheduled pickups can match fill rates without excessive transport cost or overflowing bins.</p>
+          </div>
+          <div>
+            <p style="font-weight:700;color:#92400e;margin-bottom:4px;">3. Contamination Control</p>
+            <p style="font-size:14px;">Clear signage and prep checklist keep un-rinsed or disposable items low enough for affordable cleaning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>LoopBack Point · Assignment 8 Pitch Deck · Note: No unverified revenue or TAM claims included</span>
+      <span>Slide 9 / 10</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: ASK & NEXT STEP -->
+  <section class="slide dark">
+    <div>
+      <p class="eyebrow">09 · Ask &amp; Next Steps</p>
+      <h2>What we need to move from prototype to a live 1-site pilot</h2>
+      <p class="lead">Specific, low-cost decisions and measurable criteria for the next 4–6 weeks.</p>
+    </div>
+
+    <div class="content">
+      <div class="grid-3">
+        <div class="card dark-card">
+          <h3>1. Pilot Host &amp; Owner</h3>
+          <p>Approval to place <strong>one physical return bin</strong> at a high-footfall campus or grocery desk, with a named staff owner checking fill level daily.</p>
+        </div>
+        <div class="card dark-card">
+          <h3>2. Real User Testing</h3>
+          <p>Access to <strong>3–5 non-team participants</strong> (customers + 1 desk/operator proxy) to complete the Q1–Q4 usability test and collect a real SUS score.</p>
+        </div>
+        <div class="card dark-card">
+          <h3>3. Collection Partner</h3>
+          <p>A confirmed scheduled pickup window and hygiene/chain-of-custody acceptance rule from a participating packaging provider.</p>
+        </div>
+      </div>
+
+      <div class="card dark-card" style="padding:22px 26px;">
+        <h3 style="margin-bottom:12px;">How We Will Measure Pilot Success</h3>
+        <div class="grid-4" style="gap:16px;">
+          <div>
+            <strong style="font-size:16px;color:#fff;">Return Completion</strong>
+            <p style="font-size:13.5px;color:#ccfbf1;margin-top:4px;">% of users completing a drop-off without help during usability test &amp; pilot.</p>
+          </div>
+          <div>
+            <strong style="font-size:16px;color:#fff;">Real SUS Score</strong>
+            <p style="font-size:13.5px;color:#ccfbf1;margin-top:4px;">Target <strong>≥ 68</strong> (above average) and iterate toward <strong>≥ 80</strong> from 3–5 real participants.</p>
+          </div>
+          <div>
+            <strong style="font-size:16px;color:#fff;">Overflow &amp; Recovery</strong>
+            <p style="font-size:13.5px;color:#ccfbf1;margin-top:4px;">Frequency of full-bin events and time from <code>ISS-*</code> report to operator resolution.</p>
+          </div>
+          <div>
+            <strong style="font-size:16px;color:#fff;">Clean Intake Rate</strong>
+            <p style="font-size:13.5px;color:#ccfbf1;margin-top:4px;">Share of collected containers that are eligible, empty, and properly rinsed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:4px;">
+        <p style="font-size:20px;font-weight:700;color:#5eead4;">Thank you — Ready for questions &amp; feedback!</p>
+        <p style="font-size:13.5px;color:#cbd5e1;margin-top:4px;">Team: Ankita Mondal · Adwitiya Biswas · Hrishove Das · Parth Singh  |  github.com/parthsingh23/loopback-point</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Live Prototype: https://loopbackpoint.vercel.app/</span>
+      <span>Slide 10 / 10</span>
+    </div>
+  </section>
+
+</body>
+</html>
