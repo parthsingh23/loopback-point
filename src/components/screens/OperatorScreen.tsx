@@ -4,6 +4,11 @@ import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CapacityBar } from "@/components/ui/CapacityBar";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import {
+  filterIssues,
+  getOperatorKpis,
+  type IssueFilter,
+} from "@/lib/loopbackTransitions";
 import { getCapacityPct, getEffectiveStatus } from "@/lib/stations";
 import type { IssueReport, Station } from "@/types/loopback";
 
@@ -23,24 +28,15 @@ export function OperatorScreen({
   onAction,
   onResolveIssue,
 }: OperatorScreenProps) {
-  const [issueFilter, setIssueFilter] = useState<"open" | "resolved" | "all">(
-    "all",
-  );
+  const [issueFilter, setIssueFilter] = useState<IssueFilter>("all");
 
-  const openStationsCount = stations.filter((s) => {
-    const eff = getEffectiveStatus(s);
-    return eff === "open" || eff === "near-full";
-  }).length;
-  const fullCount = stations.filter(
-    (s) => getEffectiveStatus(s) === "full",
-  ).length;
-  const openIssuesCount = issues.filter((i) => !i.resolved).length;
-  const resolvedIssuesCount = issues.length - openIssuesCount;
-  const filteredIssues = issues.filter((i) => {
-    if (issueFilter === "open") return !i.resolved;
-    if (issueFilter === "resolved") return i.resolved;
-    return true;
-  });
+  const {
+    openStationsCount,
+    fullCount,
+    openIssuesCount,
+    resolvedIssuesCount,
+  } = getOperatorKpis(stations, issues);
+  const filteredIssues = filterIssues(issues, issueFilter);
 
   return (
     <div className="space-y-8">

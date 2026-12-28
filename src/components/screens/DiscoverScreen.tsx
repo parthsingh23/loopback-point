@@ -13,6 +13,7 @@ import {
 import { CapacityBar } from "@/components/ui/CapacityBar";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ACCEPTED_ITEM_FILTERS } from "@/data/mockData";
+import { filterStations } from "@/lib/loopbackTransitions";
 import {
   getCapacityPct,
   getEffectiveStatus,
@@ -53,20 +54,10 @@ export function DiscoverScreen({
 
   const routeStationsCount = stations.filter((s) => s.onRoute).length;
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-
-  const filtered = stations.filter((st) => {
-    const eff = getEffectiveStatus(st);
-    if (filter === "open" && eff !== "open" && eff !== "near-full") return false;
-    if (filter === "route" && !st.onRoute) return false;
-    if (itemFilter !== "All Items" && !st.accepted.includes(itemFilter)) {
-      return false;
-    }
-    if (normalizedQuery) {
-      const hay = `${st.name} ${st.location} ${st.routeTag}`.toLowerCase();
-      if (!hay.includes(normalizedQuery)) return false;
-    }
-    return true;
+  const filtered = filterStations(stations, {
+    filter,
+    itemFilter,
+    searchQuery,
   });
 
   const activeRemStation = getStation(stations, reminder.stationId);

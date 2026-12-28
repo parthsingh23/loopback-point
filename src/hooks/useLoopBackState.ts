@@ -2,10 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  CONTAINER_OPTIONS,
   STORAGE_KEY,
   createInitialState,
 } from "@/data/mockData";
+import {
+  applyDeleteReminder,
+  applyDropOff,
+  applyOperatorAction as applyOperatorActionTransition,
+  applyReportIssue,
+  applyResolveIssue,
+  applySaveReminder,
+  applyTogglePauseReminder,
+} from "@/lib/loopbackTransitions";
 import { findAlternateOpenStation, getEffectiveStatus, getStation } from "@/lib/stations";
 import type {
   AppState,
@@ -163,72 +171,10 @@ export function useLoopBackState() {
 
   const submitDropOff = useCallback(() => {
     setState((prev) => {
-      const target = getStation(prev.stations, prev.selectedStationId);
-      const eff = prev.simulateFull ? "full" : getEffectiveStatus(target);
-      const item =
-        CONTAINER_OPTIONS.find((c) => c.id === prev.selectedContainerId) ??
-        CONTAINER_OPTIONS[0];
-      const allPrepChecked =
-        prev.prepChecks.empty && prev.prepChecks.lid && prev.prepChecks.label;
-
-      if (
-        eff === "full" ||
-        eff === "closed" ||
-        !item.accepted ||
-        !allPrepChecked
-      ) {
-        return prev;
-      }
-
-      const remaining = target.maxCapacity - target.capacity;
-      if (remaining <= 0) return prev;
-
-      const qty = Math.max(1, Math.min(prev.returnQuantity, remaining));
-      const nextCapacity = Math.min(target.maxCapacity, target.capacity + qty);
-      const nextStatus =
-        nextCapacity >= target.maxCapacity ? "full" : target.status;
-      const code = `LB-${Math.floor(1000 + Math.random() * 9000)}`;
-      const timeLabel = new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-
-      showToast(
-        `${qty} × ${item.label} logged at ${target.name}`,
-      );
-
-      return {
-        ...prev,
-        screen: "outcome",
-        role: "user",
-        returnQuantity: 1,
-        prepChecks: { empty: false, lid: false, label: false },
-        returnsCount: prev.returnsCount + qty,
-        returnHistory: [
-          {
-            code,
-            stationId: target.id,
-            stationName: target.name,
-            itemLabel: item.label,
-            quantity: qty,
-            createdAt: timeLabel,
-          },
-          ...prev.returnHistory.slice(0, 9),
-        ],
-        stations: prev.stations.map((st) =>
-          st.id === target.id
-            ? { ...st, capacity: nextCapacity, status: nextStatus }
-            : st,
-        ),
-        lastOutcome: {
-          type: "success",
-          stationId: target.id,
-          itemLabel: item.label,
-          quantity: qty,
-          code,
-        },
-        lastReportedIssue: null,
-      };
+      const result = applyDropOff(prev);
+      if (!result.accepted) return prev;
+      if (result.toastMessage) showToast(result.toastMessage);
+      return result.state;
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [showToast]);
@@ -265,26 +211,7 @@ export function useLoopBackState() {
 
   const reportIssue = useCallback(
     (type: string, note: string) => {
-      setState((prev) => {
-        const st = getStation(
-          prev.stations,
-          prev.lastOutcome?.stationId ?? prev.selectedStationId,
-        );
-        const newIssue = {
-          id: `ISS-${Math.floor(102 + Math.random() * 890)}`,
-          stationId: st.id,
-          stationName: st.name,
-          type,
-          note: note.trim() || "Reported by user during return attempt.",
-          createdAt: "Just now",
-          resolved: false,
-        };
-        return {
-          ...prev,
-          lastReportedIssue: newIssue,
-          issues: [newIssue, ...prev.issues],
-        };
-      });
+      setState((prev) => applyReportIssue(prev, type, note).state);
       showToast("Report sent — visible in Operator tab");
     },
     [showToast],
@@ -321,17 +248,9 @@ export function useLoopBackState() {
 
   const saveReminder = useCallback(
     (stationId: string, customTime: string, customDay?: string) => {
-      setState((prev) => ({
-        ...prev,
-        reminder: {
-          ...prev.reminder,
-          enabled: true,
-          paused: false,
-          stationId,
-          customDay: customDay ?? prev.reminder.customDay,
-          customTime: customTime || "18:30",
-        },
-      }));
+      setState((prev) =>
+        applySaveReminder(prev, stationId, customTime, customDay),
+      );
       showToast("Optional reminder saved");
     },
     [showToast],
@@ -339,59 +258,27 @@ export function useLoopBackState() {
 
   const togglePauseReminder = useCallback(() => {
     setState((prev) => {
-      const nextPaused = !prev.reminder.paused;
+      const { state: next, nextPaused } = applyTogglePauseReminder(prev);
       showToast(nextPaused ? "Reminder paused" : "Reminder resumed");
-      return {
-        ...prev,
-        reminder: { ...prev.reminder, paused: nextPaused },
-      };
+      return next;
     });
   }, [showToast]);
 
   const deleteReminder = useCallback(() => {
-    setState((prev) => ({
-      ...prev,
-      reminder: { ...prev.reminder, enabled: false, paused: false },
-    }));
+    setState((prev) => applyDeleteReminder(prev));
     showToast("Opted out of reminders");
   }, [showToast]);
 
   const applyOperatorAction = useCallback(
     (stationId: string, action: "collect" | "full" | "closed" | "open") => {
       setState((prev) => {
-        const target = getStation(prev.stations, stationId);
-        let message = "";
-        const stations = prev.stations.map((st) => {
-          if (st.id !== stationId) return st;
-          if (action === "collect") {
-            message = `${target.name} emptied & set Open`;
-            return {
-              ...st,
-              capacity: 0,
-              status: "open" as const,
-              nextCollection: "Just emptied · Next tomorrow",
-            };
-          }
-          if (action === "full") {
-            message = `${target.name} marked Full`;
-            return { ...st, capacity: st.maxCapacity, status: "full" as const };
-          }
-          if (action === "closed") {
-            message = `${target.name} set Closed`;
-            return { ...st, status: "closed" as const };
-          }
-          message = `${target.name} reopened`;
-          return {
-            ...st,
-            status: "open" as const,
-            capacity:
-              st.capacity >= st.maxCapacity
-                ? Math.max(0, st.maxCapacity - 10)
-                : st.capacity,
-          };
-        });
-        showToast(message);
-        return { ...prev, stations };
+        const { state: next, toastMessage } = applyOperatorActionTransition(
+          prev,
+          stationId,
+          action,
+        );
+        showToast(toastMessage);
+        return next;
       });
     },
     [showToast],
@@ -399,12 +286,7 @@ export function useLoopBackState() {
 
   const resolveIssue = useCallback(
     (issueId: string) => {
-      setState((prev) => ({
-        ...prev,
-        issues: prev.issues.map((iss) =>
-          iss.id === issueId ? { ...iss, resolved: true } : iss,
-        ),
-      }));
+      setState((prev) => applyResolveIssue(prev, issueId));
       showToast("Issue marked resolved");
     },
     [showToast],
