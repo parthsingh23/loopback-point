@@ -1,5 +1,5 @@
 /**
- * Assignment 8 — Functional & Regression Test Suite (Direct Production Logic)
+ * Assignment 7 — Functional & Regression Test Suite (Direct Production Logic)
  *
  * Uses Node.js built-in `assert` and `fs` only (zero extra dependencies).
  * Directly imports and tests the shared production functions used by the app:
@@ -59,10 +59,10 @@ function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(rootDir, relPath), "utf8"));
 }
 
-const seedState = readJson("assignment8/synthetic_test_data/seed_state.json");
-const scenariosFile = readJson("assignment8/synthetic_test_data/test_scenarios.json");
-const susQaFile = readJson("assignment8/synthetic_test_data/sus_demo_responses.json");
-const susHtml = fs.readFileSync(path.join(rootDir, "assignment8/sus-calculator.html"), "utf8");
+const seedState = readJson("assignment7/synthetic_test_data/seed_state.json");
+const scenariosFile = readJson("assignment7/synthetic_test_data/test_scenarios.json");
+const susQaFile = readJson("assignment7/synthetic_test_data/sus_demo_responses.json");
+const susHtml = fs.readFileSync(path.join(rootDir, "assignment7/sus-calculator.html"), "utf8");
 
 const results = [];
 

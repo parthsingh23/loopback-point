@@ -1,4 +1,4 @@
-# Local CLI Test Plan — Assignment 8
+# Local CLI Test Plan — Assignment 7
 
 **Dataset label: synthetic functional-test fixtures. This is not real participant testing.**
 
@@ -6,12 +6,12 @@
 
 ```powershell
 git fetch origin
-git switch assignment8
-git pull --ff-only origin assignment8
+git switch assignment7
+git pull --ff-only origin assignment7
 git status
 ```
 
-Expected: branch is `assignment8`; no unrelated working-tree changes.
+Expected: branch is `assignment7`; no unrelated working-tree changes.
 
 ## 2. Install and verify
 
@@ -54,7 +54,7 @@ For each scenario, record only actual CLI output, actual UI behavior, and real d
 
 ## 5. Test SUS calculator arithmetic only
 
-Open `assignment8/sus-calculator.html` in a browser. Use the arrays in `sus_demo_responses.json` strictly as QA inputs. Confirm the computed scores are 75.0, 60.0, 70.0, and 92.5 respectively.
+Open `assignment7/sus-calculator.html` in a browser. Use the arrays in `sus_demo_responses.json` strictly as QA inputs. Confirm the computed scores are 75.0, 60.0, 70.0, and 92.5 respectively.
 
 Do not describe these values as participant responses, an observed average, or a measured SUS result.
 
