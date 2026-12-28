@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Assignment 8 — Usability Testing and Iteration (LoopBack Point)</title>
+  <style>
+    body {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.45;
+      margin: 0 auto;
+      padding: 28px 36px;
+      max-width: 820px;
+      background: #ffffff;
+    }
+    .cover {
+      border-bottom: 3px solid #0f766e;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #0f766e;
+      margin: 0 0 6px;
+    }
+    h1 { font-size: 26px; margin: 0 0 6px; color: #0f172a; }
+    h2 {
+      font-size: 18px;
+      color: #0f766e;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 26px;
+    }
+    h3 { font-size: 14px; color: #1e293b; margin-top: 18px; margin-bottom: 6px; }
+    p, li { font-size: 12.5px; }
+    .meta {
+      font-size: 12px;
+      color: #475569;
+      margin: 4px 0 0;
+    }
+    .note {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: #78350f;
+      margin: 14px 0;
+    }
+    .ph {
+      background: #fef9c3;
+      color: #713f12;
+      padding: 1px 4px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f0fdfa;
+      color: #0f766e;
+      font-weight: bold;
+    }
+    .center { text-align: center; }
+    .screenshot-box {
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      padding: 16px;
+      text-align: center;
+      color: #64748b;
+      font-size: 11.5px;
+      margin: 6px 0;
+    }
+    .page-break { page-break-before: always; }
+    .checklist li { list-style: none; margin: 4px 0; }
+    @media print {
+      body { padding: 0; max-width: 100%; }
+      .ph { background: #fef3c7; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cover">
+    <p class="eyebrow">Design Thinking · Submission 8 · Techno India University, West Bengal</p>
+    <h1>Usability Testing and Iteration — LoopBack Point</h1>
+    <p class="meta"><strong>Team:</strong> Ankita Mondal (251001001068) · Adwitiya Biswas (251001001067) · Hrishove Das (251001001052) · Parth Singh (251001001079)</p>
+    <p class="meta"><strong>Prototype v1 (Baseline):</strong> <code>main</code> branch · https://loopbackpoint.vercel.app/</p>
+    <p class="meta"><strong>Prototype v2 (Iteration):</strong> <code>assignment8</code> branch</p>
+  </div>
+
+  <div class="note">
+    <strong>Before submitting:</strong> Open this file in Microsoft Word (or Save As <code>.docx</code>) and replace every
+    <span class="ph">[highlighted placeholder]</span> with real observations, exact participant quotes, SUS ratings, and screenshots
+    from <strong>3–5 participants who did not build the prototype</strong>. Do not submit fabricated or AI-generated test results.
+  </div>
+
+  <h2>Problem Statement &amp; Product Overview</h2>
+  <p><strong>Problem Statement:</strong> People who receive food or groceries in reusable containers may delay returning them when the return point is inconvenient or does not fit their everyday route. Remembering and carrying the empty container can make returning feel like a separate task.</p>
+  <table>
+    <tr>
+      <th>Packaging User (Customer) Web Flow</th>
+      <th>Site Operator Dashboard</th>
+    </tr>
+    <tr>
+      <td>Discover nearby return points along regular routes<br />Filter/search stations and check hours &amp; capacity<br />Verify container eligibility &amp; prep checklist<br />Complete drop-off and view confirmation code<br />Recover when full/closed &amp; set optional reminder</td>
+      <td>Monitor pilot points, open stations, full bins &amp; open issues<br />Log bin collections (0%) and reset station availability<br />Mark stations Full, Closed, or Reopen<br />Review and filter user-reported issues (Open / Done / All)<br />Resolve issues so customer view updates immediately</td>
+    </tr>
+  </table>
+
+  <h2>Q1. Plan the Usability Test</h2>
+  <h3>A. Testing Goals</h3>
+  <ul>
+    <li><strong>Packaging User (Customer):</strong> Can a first-time user independently find an open LoopBack Point along their route, verify their container eligibility, complete a drop-off, recover when a station is full, and set an optional reminder without confusion or guidance?</li>
+    <li><strong>Site Operator:</strong> Can a site operator independently identify a full station or incoming user report, update the station's status after collection, and resolve the issue so the customer view reflects accurate availability?</li>
+  </ul>
+
+  <h3>B. User Personas</h3>
+  <table>
+    <tr><th>Persona</th><th>User Profile</th><th>What Are We Testing?</th></tr>
+    <tr><td><strong>Sima</strong></td><td>Everyday food/grocery shopper receiving reusable containers who wants returns to fit her normal route without downloading an app.</td><td>Route discovery, eligibility check, drop-off confirmation, and optional routine reminders.</td></tr>
+    <tr><td><strong>Ram</strong></td><td>Busy commuter/student returning containers on a tight schedule who gets frustrated by unclear rules or unexpectedly full bins.</td><td>Quick filtering, handling a full station, routing to an alternate point, and reporting an issue.</td></tr>
+    <tr><td><strong>Site Operator</strong></td><td>Store desk clerk, campus coordinator, or kiosk staff responsible for checking bin fill levels and scheduling collection.</td><td>Monitoring KPIs, logging collection, updating status, and resolving user reports.</td></tr>
+  </table>
+
+  <h3>C. Four-Question Screener</h3>
+  <p><strong>Packaging Users (Customers):</strong></p>
+  <ol>
+    <li>Do you regularly buy or receive takeaway food or groceries in containers?</li>
+    <li>Have you ever needed to return or reuse a food/grocery container after finishing it?</li>
+    <li>Do you normally run errands (grocery shopping, commuting, campus visits) nearby on foot?</li>
+    <li>Have you tried using this LoopBack Point prototype before? <em>(Must be No — exclude team members.)</em></li>
+  </ol>
+  <p><strong>Site Operators:</strong></p>
+  <ol>
+    <li>Do you manage or work at a shop desk, campus counter, kiosk, or shared lobby?</li>
+    <li>Do you handle incoming drop-offs, bins, packages, or customer complaints in your role?</li>
+    <li>Have you used any simple web dashboard or status tracker before?</li>
+    <li>Have you helped build or test this LoopBack Point prototype before? <em>(Must be No — exclude team members.)</em></li>
+  </ol>
+
+  <h3>D. Tasks with Success Signs</h3>
+  <table>
+    <tr><th colspan="3">Packaging User (Customer) — Tasks</th></tr>
+    <tr><th>Task</th><th>Moderator's Instruction</th><th>Success Sign</th></tr>
+    <tr><td>1. Find open station on route</td><td>You are walking back from groceries with an empty LoopBack Bowl. Find an open return point on your route.</td><td>Filters/finds an open on-route station and opens it.</td></tr>
+    <tr><td>2. Check eligibility &amp; drop off</td><td>Verify whether a disposable single-use box and a clean LoopBack Bowl are accepted, then return the bowl.</td><td>Sees warning on disposable box; confirms checks and drops off bowl with ref code.</td></tr>
+    <tr><td>3. Recover from full station</td><td>Metro Plaza Exit is full. Figure out what to do next and inform the operator.</td><td>Views unavailable notice, finds alternate station, and submits issue report.</td></tr>
+    <tr><td>4. Set optional reminder</td><td>Set up a routine reminder for your next return without creating an account.</td><td>Selects trigger, station, and time; saves reminder and sees active preview.</td></tr>
+    <tr><td>5. Multi-container return (V2)</td><td>Return 2 rinsed LoopBack Bowls together in one trip.</td><td>Uses quantity stepper (2), confirms checks, and sees updated capacity &amp; receipt.</td></tr>
+  </table>
+
+  <table>
+    <tr><th colspan="3">Site Operator — Tasks</th></tr>
+    <tr><th>Task</th><th>Moderator's Instruction</th><th>Success Sign</th></tr>
+    <tr><td>1. Find stations needing attention</td><td>Start your shift and identify which station is full and whether any issues are open.</td><td>Switches to Operator view, finds Metro Plaza Exit (Full), and locates open issue(s).</td></tr>
+    <tr><td>2. Log bin collection</td><td>The van emptied Metro Plaza Exit. Update its status so customers can use it again.</td><td>Logs collection (0%) and confirms status changes to Open.</td></tr>
+    <tr><td>3. Resolve user issue</td><td>Close out the overflow report once checked.</td><td>Marks issue Resolved; open-issue count decreases.</td></tr>
+    <tr><td>4. Verify live sync</td><td>Confirm customers now see Metro Plaza Exit as open.</td><td>Switches to User view and confirms station shows Open.</td></tr>
+  </table>
+
+  <h2 class="page-break">Q2. Test with 3–5 People</h2>
+  <p>Protocol: Assign one moderator and one observer; ask participants to think aloud; do not guide or explain where to click; record actions, confusion, exact quotes, and screenshots; record the screen only with participant consent; label any proxy participant clearly.</p>
+  <table>
+    <tr><th>#</th><th>Participant</th><th>Role</th><th>Persona</th><th>Date</th><th>Recording Consent</th><th>Proxy?</th></tr>
+    <tr><td>1</td><td><span class="ph">[Name / P1]</span></td><td>Customer</td><td>Sima</td><td><span class="ph">[DD-MM-2026]</span></td><td>&#9744; Yes &#9744; No</td><td>&#9744; No &#9744; Yes</td></tr>
+    <tr><td>2</td><td><span class="ph">[Name / P2]</span></td><td>Customer</td><td>Ram</td><td><span class="ph">[DD-MM-2026]</span></td><td>&#9744; Yes &#9744; No</td><td>&#9744; No &#9744; Yes</td></tr>
+    <tr><td>3</td><td><span class="ph">[Name / P3]</span></td><td>Operator</td><td>Site Operator</td><td><span class="ph">[DD-MM-2026]</span></td><td>&#9744; Yes &#9744; No</td><td>&#9744; No &#9744; Yes</td></tr>
+    <tr><td>4</td><td><span class="ph">[Optional / P4]</span></td><td><span class="ph">[Role]</span></td><td><span class="ph">[Persona]</span></td><td><span class="ph">[DD-MM-2026]</span></td><td>&#9744; Yes &#9744; No</td><td>&#9744; No &#9744; Yes</td></tr>
+    <tr><td>5</td><td><span class="ph">[Optional / P5]</span></td><td><span class="ph">[Role]</span></td><td><span class="ph">[Persona]</span></td><td><span class="ph">[DD-MM-2026]</span></td><td>&#9744; Yes &#9744; No</td><td>&#9744; No &#9744; Yes</td></tr>
+  </table>
+
+  <h2>Q3. Observer Worksheet &amp; Usability Report</h2>
+  <p><em>Duplicate the template below for each additional participant (P2, P3, and optional P4–P5).</em></p>
+
+  <h3>User 1 — <span class="ph">[Participant Name]</span> (Customer / Persona: Sima)</h3>
+  <table>
+    <tr><th>1. Basic Details</th><th>Entry</th></tr>
+    <tr><td>Observer's name</td><td><span class="ph">[Observer Name]</span></td></tr>
+    <tr><td>Date</td><td><span class="ph">[DD-MM-2026]</span></td></tr>
+    <tr><td>Participant</td><td><span class="ph">[Participant Name / P1]</span></td></tr>
+    <tr><td>User role</td><td>Packaging User (Customer)</td></tr>
+    <tr><td>Moderator</td><td><span class="ph">[Moderator Name]</span></td></tr>
+    <tr><td>Product tested</td><td>LoopBack Point Web Prototype (<span class="ph">[v1 / v2]</span>)</td></tr>
+  </table>
+  <table>
+    <tr><th>Task</th><th>What did the user do?</th><th>Where did they struggle or get confused?</th><th>Exact quote</th></tr>
+    <tr><td>Task 1: Find open station</td><td><span class="ph">[Observed actions]</span></td><td><span class="ph">[Confusion]</span></td><td><span class="ph">"[Exact quote]"</span></td></tr>
+    <tr><td>Task 2: Check &amp; drop off</td><td><span class="ph">[Observed actions]</span></td><td><span class="ph">[Confusion]</span></td><td><span class="ph">"[Exact quote]"</span></td></tr>
+    <tr><td>Task 3: Full station recovery</td><td><span class="ph">[Observed actions]</span></td><td><span class="ph">[Confusion]</span></td><td><span class="ph">"[Exact quote]"</span></td></tr>
+    <tr><td>Task 4: Optional reminder</td><td><span class="ph">[Observed actions]</span></td><td><span class="ph">[Confusion]</span></td><td><span class="ph">"[Exact quote]"</span></td></tr>
+    <tr><td>Task 5: Multi-container (V2)</td><td><span class="ph">[Observed actions]</span></td><td><span class="ph">[Confusion]</span></td><td><span class="ph">"[Exact quote]"</span></td></tr>
+  </table>
+  <table>
+    <tr><th>3. Overall Observations</th><th>4. User Feedback</th></tr>
+    <tr>
+      <td>
+        <strong>Worked well:</strong> <span class="ph">[Observation]</span><br />
+        <strong>Difficult/confusing:</strong> <span class="ph">[Observation]</span><br />
+        <strong>Missing expected feature:</strong> <span class="ph">[Observation]</span><br />
+        <strong>Surprises:</strong> <span class="ph">[Observation]</span>
+      </td>
+      <td>
+        <strong>Easiest:</strong> <span class="ph">[Answer]</span><br />
+        <strong>Most difficult:</strong> <span class="ph">[Answer]</span><br />
+        <strong>Would improve:</strong> <span class="ph">[Answer]</span><br />
+        <strong>Use in real life? Why?</strong> <span class="ph">[Answer]</span>
+      </td>
+    </tr>
+  </table>
+  <p><strong>5. Final Summary — Top 3 Learnings:</strong> (1) <span class="ph">[Learning 1]</span> &nbsp; (2) <span class="ph">[Learning 2]</span> &nbsp; (3) <span class="ph">[Learning 3]</span><br />
+  <strong>Evidence collected:</strong> &#9744; Recordings &nbsp; &#9744; Screenshots &nbsp; &#9744; Quotes &nbsp; &#9744; Notes</p>
+
+  <h3>Usability Findings (One Table per Finding)</h3>
+  <table>
+    <tr><th>Finding s.no</th><td>1</td><th>Severity rating</th><td><span class="ph">[High / Medium / Low]</span></td></tr>
+    <tr><th>Issue title</th><td colspan="3"><span class="ph">[Short name of issue observed during testing]</span></td></tr>
+    <tr><th>Issue description &amp; screenshot</th><td colspan="3"><span class="ph">[What happened, which users faced it, exact quote]</span><div class="screenshot-box">Paste Version 1 screenshot showing the issue</div></td></tr>
+    <tr><th>Recommendation</th><td colspan="3"><span class="ph">[One-line recommendation]</span></td></tr>
+    <tr><th>Recommendation description &amp; screenshot</th><td colspan="3"><span class="ph">[How the change works]</span><div class="screenshot-box">Paste Version 2 screenshot or sketch</div></td></tr>
+  </table>
+  <table>
+    <tr><th>Finding s.no</th><td>2</td><th>Severity rating</th><td><span class="ph">[High / Medium / Low]</span></td></tr>
+    <tr><th>Issue title</th><td colspan="3"><span class="ph">[Short name of issue observed during testing]</span></td></tr>
+    <tr><th>Issue description &amp; screenshot</th><td colspan="3"><span class="ph">[What happened, which users faced it, exact quote]</span><div class="screenshot-box">Paste Version 1 screenshot showing the issue</div></td></tr>
+    <tr><th>Recommendation</th><td colspan="3"><span class="ph">[One-line recommendation]</span></td></tr>
+    <tr><th>Recommendation description &amp; screenshot</th><td colspan="3"><span class="ph">[How the change works]</span><div class="screenshot-box">Paste Version 2 screenshot or sketch</div></td></tr>
+  </table>
+
+  <h2 class="page-break">Q4. System Usability Scale (SUS) &amp; Version 2</h2>
+  <p><em>Tip: Use <code>assignment8/sus-calculator.html</code> to compute individual and average scores automatically.</em></p>
+  <table>
+    <tr><th>No.</th><th>Statement (1 = Strongly Disagree, 5 = Strongly Agree)</th><th class="center">P1</th><th class="center">P2</th><th class="center">P3</th><th class="center">P4</th><th class="center">P5</th></tr>
+    <tr><td class="center">1</td><td>I think that I would like to use this application frequently. (+)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">2</td><td>I found the system unnecessarily complex. (−)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">3</td><td>I thought the system was easy to use. (+)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">4</td><td>I think that I would need the support of a technical person to be able to use this system. (−)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">5</td><td>I found the various functions in this application were well-integrated. (+)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">6</td><td>I thought there was too much inconsistency in this application. (−)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">7</td><td>I would imagine that most people would learn to use this application very quickly. (+)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">8</td><td>I found the application very cumbersome to use. (−)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">9</td><td>I felt very confident using the application. (+)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><td class="center">10</td><td>I needed to learn a lot of things before I could get going with this application. (−)</td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td><td class="center"></td></tr>
+    <tr><th colspan="2">Individual SUS Score (out of 100)</th><th class="center"><span class="ph">[ ]</span></th><th class="center"><span class="ph">[ ]</span></th><th class="center"><span class="ph">[ ]</span></th><th class="center"><span class="ph">[ ]</span></th><th class="center"><span class="ph">[ ]</span></th></tr>
+  </table>
+  <p><strong>Average SUS Score:</strong> <span class="ph">[XX.X] / 100</span> &nbsp; (68+ = above average; below 80 = build Version 2 for top two issues.)</p>
+
+  <h3>Build Version 2 — Before &amp; After Comparison</h3>
+  <table>
+    <tr><th>Before (Version 1 — <code>main</code>)</th><th>Finding That Led to the Change</th><th>After (Version 2 — <code>assignment8</code>)</th></tr>
+    <tr>
+      <td><div class="screenshot-box">Insert V1 Station screen screenshot</div></td>
+      <td><strong>Multi-container drop-off &amp; unclear disabled button.</strong><br /><span class="ph">[Paste real user evidence / quote here]</span></td>
+      <td><div class="screenshot-box">Insert V2 Station screen screenshot<br />(Quantity stepper, opt-in checklist + Confirm all 3, inline disabled reason)</div></td>
+    </tr>
+    <tr>
+      <td><div class="screenshot-box">Insert V1 Discover / Outcome / Reminders screenshot</div></td>
+      <td><strong>Discovery filtering, report confirmation &amp; custom day picker.</strong><br /><span class="ph">[Paste real user evidence / quote here]</span></td>
+      <td><div class="screenshot-box">Insert V2 screenshot<br />(Search &amp; item filter, ISS-xxx confirmation, return history, Preferred Day, Operator issue filters)</div></td>
+    </tr>
+  </table>
+
+  <h2>Final Submission Checklist</h2>
+  <ul class="checklist">
+    <li>&#9744; Testing goal, personas, four-question screener, and 3–5 tasks with success signs.</li>
+    <li>&#9744; Test completed with 3–5 real participants who did not build the prototype.</li>
+    <li>&#9744; Observer worksheet and usability report for every participant.</li>
+    <li>&#9744; Usability findings with severity ratings, recommendations, exact quotes, and screenshots.</li>
+    <li>&#9744; SUS ratings and final average SUS score calculated.</li>
+    <li>&#9744; Version 2 showing Before and After for the top two issues.</li>
+    <li>&#9744; One clear, well-organised Word document (<code>.docx</code>) with supporting screenshots.</li>
+  </ul>
+</body>
+</html>
