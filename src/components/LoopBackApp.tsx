@@ -149,17 +149,19 @@ export function LoopBackApp() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-toast-in fixed right-4 bottom-5 z-50 flex items-center gap-2.5 rounded-xl border border-teal-600/30 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg"
+          className="animate-toast-in fixed right-4 bottom-5 left-4 z-50 flex items-center justify-between gap-2.5 rounded-xl border border-teal-600/30 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-lg sm:left-auto"
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-400" />
-          <span>{toast}</span>
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-400" />
+            <span>{toast}</span>
+          </div>
           <button
             type="button"
             onClick={dismissToast}
             aria-label="Dismiss notification"
-            className="ml-1 rounded p-0.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="ml-1 shrink-0 rounded-md p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-white"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
       )}

@@ -102,14 +102,40 @@ Those duplicated test implementations have been **removed** and replaced with a 
 
 ---
 
-## 7. Remaining Manual Verification & Academic Requirements
+## 7. Mobile (`390×844`) & Keyboard Accessibility Audit
 
-### Manual Browser Verification
-- Mobile viewport responsiveness (e.g., `390×844`) and keyboard tab/focus visibility across all 5 screens.
-- Unaccepted-container (`Single-use Box` / `Un-rinsed Container`) screenshot verification if desired.
+**Browser / Setup:** Headless Microsoft Edge CDP (`390×844`, `deviceScaleFactor: 2`, `mobile: true`) against production build (`next start`).
 
-### Final Deliverable
-- **`assignment8/ASSIGNMENT_8_FINAL_REPORT.docx`** — Prepared OOXML Word document embedding all 8 genuine screenshots, Q1–Q4 structure, synthetic walkthrough worksheets (`SIM-01`–`SIM-04`), SUS QA validation, V1 vs V2 comparison, and explicit academic integrity notices.
+### A. Mobile Viewport Results (`PASS` after fixes)
 
-### Real Human Participant Evidence (Still Pending)
-The participant sections intentionally remain unfilled placeholders (Q2 roster, Q3 observer worksheets/quotes/findings, Q4 real SUS ratings/average).
+| Screen | Horizontal Overflow (`scrollWidth - innerWidth`) | Findings & Fixes | Screenshot |
+|---|---|---|---|
+| **Discover** | `0 px` (`390 / 390`) | Brand title wrapped on 2 lines next to `DEMO` pill → **Fixed** (`Navbar.tsx`: `whitespace-nowrap`, `text-sm sm:text-base`, hid `DEMO` badge below `sm`). | `MOBILE-01-discover.png` |
+| **Station** | `0 px` (`390 / 390`) | Quantity `-`/`+` buttons were `28×28 px` → **Fixed** (`StationScreen.tsx`: bumped to `36×36 px`). | `MOBILE-02-station.png` |
+| **Outcome** | `0 px` (`390 / 390`) | Toast dismiss `X` was `18×18 px` → **Fixed** (`LoopBackApp.tsx`: `left-4 right-4 sm:left-auto`, `p-1.5` → `28×28 px`). | — |
+| **Reminders** | `0 px` (`390 / 390`) | Custom day & time selects fit cleanly inside `390 px`. | `MOBILE-03-reminders.png` |
+| **Operator** | `0 px` (`390 / 390`) | `Mark Resolved` was `91×17 px` → **Fixed** (`OperatorScreen.tsx`: `px-2 py-1.5 rounded-md` → `107×29 px`). | `MOBILE-04-operator.png` |
+
+### B. Keyboard Navigation & Focus Results
+
+- **Tab traversal (46 steps across Discover, Station, Reminders, Operator):** `noVisibleRing = 0` on every screen (**PASS**).
+- **Shift+Tab reverse traversal:** Moved focus cleanly backward (**PASS**).
+- **Accessible names:** All visible buttons/inputs/selects have accessible names (`A11Y_MISSING_LABELS = []`); the 4 checkboxes on Station are wrapped inside `<label>` elements providing their visible label text.
+- **Disabled controls:** Drop Off button starts `disabled` when prep checks are incomplete and cannot be activated.
+- **Scope note:** This is a targeted keyboard/focus check, **not** a full WCAG 2.1 AA audit or screen-reader audit (`NOT TESTED`).
+
+### C. DOCX Visual Inspection Status
+
+- **Structural OOXML check:** **PASS** (`13` entries, `8` valid PNG images, all `.xml` and `.rels` well-formed).
+- **Rendered PDF/visual page check:** **NOT TESTED** — neither Microsoft Word, LibreOffice (`soffice`), nor `pandoc` is installed in this environment.
+
+---
+
+## 8. Evidence Separation & Academic Requirements
+
+1. **Automated software tests:** `16 / 16 PASS` (`13` direct production-logic tests + `3` fixture/SUS audits).
+2. **Browser interaction tests:** Desktop (`1280×920`) and mobile (`390×844`) CDP smoke checks **PASS**; `8` desktop + `4` mobile genuine screenshots captured in `assignment8/screenshots/`.
+3. **Manual/CDP accessibility checks:** Focus visibility, `Tab`/`Shift+Tab`, accessible names, and mobile tap-target improvements **PASS**; screen-reader & full WCAG audit **NOT TESTED**.
+4. **Heuristic observations:** Mutually exclusive Discover tabs, array-order alternate station selection, and fixed SUS 3-participant guard.
+5. **Simulated walkthroughs:** `SIM-01`–`SIM-04` are synthetic fixtures — **not** human usability research.
+6. **Actual human participant evidence:** **0 documented participants** — Q2 roster, Q3 observer worksheets/quotes, and Q4 real SUS average remain unfilled pending real recruitment or instructor approval.

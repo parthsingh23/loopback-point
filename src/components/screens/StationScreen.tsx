@@ -289,9 +289,9 @@ export function StationScreen({
                         aria-label="Decrease quantity"
                         disabled={clampedQty <= 1}
                         onClick={() => onQuantityChange(clampedQty - 1)}
-                        className="grid h-7 w-7 place-items-center rounded-md text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
+                        className="grid h-9 w-9 place-items-center rounded-md text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
                       >
-                        <Minus className="h-3.5 w-3.5" />
+                        <Minus className="h-4 w-4" />
                       </button>
                       <span className="min-w-6 text-center text-sm font-bold text-slate-900">
                         {clampedQty}
@@ -301,9 +301,9 @@ export function StationScreen({
                         aria-label="Increase quantity"
                         disabled={clampedQty >= maxAllowedQty}
                         onClick={() => onQuantityChange(clampedQty + 1)}
-                        className="grid h-7 w-7 place-items-center rounded-md text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
+                        className="grid h-9 w-9 place-items-center rounded-md text-slate-700 transition hover:bg-slate-100 disabled:opacity-40"
                       >
-                        <Plus className="h-3.5 w-3.5" />
+                        <Plus className="h-4 w-4" />
                       </button>
                     </div>
                   </div>

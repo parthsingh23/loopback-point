@@ -255,7 +255,7 @@ export function OperatorScreen({
                       <button
                         type="button"
                         onClick={() => onResolveIssue(iss.id)}
-                        className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:text-teal-900"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 font-semibold text-teal-700 transition hover:bg-teal-50 hover:text-teal-900"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Mark Resolved
