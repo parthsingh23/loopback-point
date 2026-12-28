@@ -1,14 +1,18 @@
 "use client";
 
+import { useState } from "react";
 import {
   ArrowRight,
   Bell,
   Clock,
   MapPin,
+  Search,
   ShieldCheck,
+  X,
 } from "lucide-react";
 import { CapacityBar } from "@/components/ui/CapacityBar";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { ACCEPTED_ITEM_FILTERS } from "@/data/mockData";
 import {
   getCapacityPct,
   getEffectiveStatus,
@@ -39,6 +43,9 @@ export function DiscoverScreen({
   onOpenStation,
   onGoReminders,
 }: DiscoverScreenProps) {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [itemFilter, setItemFilter] = useState<string>("All Items");
+
   const openStationsCount = stations.filter((s) => {
     const eff = getEffectiveStatus(s);
     return eff === "open" || eff === "near-full";
@@ -46,14 +53,27 @@ export function DiscoverScreen({
 
   const routeStationsCount = stations.filter((s) => s.onRoute).length;
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   const filtered = stations.filter((st) => {
     const eff = getEffectiveStatus(st);
-    if (filter === "open") return eff === "open" || eff === "near-full";
-    if (filter === "route") return st.onRoute;
+    if (filter === "open" && eff !== "open" && eff !== "near-full") return false;
+    if (filter === "route" && !st.onRoute) return false;
+    if (itemFilter !== "All Items" && !st.accepted.includes(itemFilter)) {
+      return false;
+    }
+    if (normalizedQuery) {
+      const hay = `${st.name} ${st.location} ${st.routeTag}`.toLowerCase();
+      if (!hay.includes(normalizedQuery)) return false;
+    }
     return true;
   });
 
   const activeRemStation = getStation(stations, reminder.stationId);
+  const reminderTimeText =
+    reminder.trigger === "Custom day & time"
+      ? `${reminder.customDay} at ${reminder.customTime}`
+      : `${reminder.trigger} (${reminder.customTime})`;
 
   const filterTabs: { id: StationFilter; label: string; count: number }[] = [
     { id: "all", label: "All Points", count: stations.length },
@@ -112,7 +132,7 @@ export function DiscoverScreen({
             <div>
               <p className="text-sm font-semibold text-slate-900">
                 Reminder {reminder.paused ? "paused" : "active"}:{" "}
-                {reminder.trigger} ({reminder.customTime})
+                {reminderTimeText}
               </p>
               <p className="text-xs text-slate-600">
                 Linked to {activeRemStation.name}
@@ -174,6 +194,51 @@ export function DiscoverScreen({
                 </button>
               );
             })}
+          </div>
+        </div>
+
+        {/* Search & Item Filter Bar (Version 2) */}
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm sm:flex-row sm:items-center">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by station name, landmark, or route..."
+              aria-label="Search return points"
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-9 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-200 hover:text-slate-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <label
+              htmlFor="itemFilter"
+              className="shrink-0 text-xs font-semibold text-slate-600"
+            >
+              Accepts:
+            </label>
+            <select
+              id="itemFilter"
+              value={itemFilter}
+              onChange={(e) => setItemFilter(e.target.value)}
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20 sm:w-auto"
+            >
+              {ACCEPTED_ITEM_FILTERS.map((opt) => (
+                <option key={opt} value={opt}>
+                  {opt}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
@@ -251,14 +316,18 @@ export function DiscoverScreen({
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
             <p className="text-sm font-semibold text-slate-800">
-              No stations match this filter.
+              No stations match your current search or filters.
             </p>
             <button
               type="button"
-              onClick={() => onFilterChange("all")}
+              onClick={() => {
+                onFilterChange("all");
+                setSearchQuery("");
+                setItemFilter("All Items");
+              }}
               className="mt-4 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-teal-500 hover:bg-teal-50 hover:text-teal-800"
             >
-              Show all return points
+              Reset search &amp; filters
             </button>
           </div>
         )}

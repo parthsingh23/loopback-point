@@ -23,6 +23,14 @@ function loadPersistedState(): AppState {
     return {
       ...defaults,
       ...parsed,
+      returnQuantity:
+        typeof parsed.returnQuantity === "number" && parsed.returnQuantity >= 1
+          ? parsed.returnQuantity
+          : 1,
+      returnHistory: Array.isArray(parsed.returnHistory)
+        ? parsed.returnHistory
+        : [],
+      lastReportedIssue: parsed.lastReportedIssue ?? null,
       prepChecks: {
         ...defaults.prepChecks,
         ...(parsed.prepChecks ?? {}),
@@ -102,13 +110,19 @@ export function useLoopBackState() {
 
   const openStation = useCallback(
     (stationId: string) => {
-      navigate("station", {
-        stationId,
+      setState((prev) => ({
+        ...prev,
+        screen: "station",
+        role: "user",
+        selectedStationId: stationId,
         simulateFull: false,
-        containerId: "bowl",
-      });
+        selectedContainerId: "bowl",
+        returnQuantity: 1,
+        prepChecks: { empty: false, lid: false, label: false },
+      }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     },
-    [navigate],
+    [],
   );
 
   const setSimulateFull = useCallback((simulateFull: boolean) => {
@@ -117,6 +131,13 @@ export function useLoopBackState() {
 
   const selectContainer = useCallback((containerId: string) => {
     setState((prev) => ({ ...prev, selectedContainerId: containerId }));
+  }, []);
+
+  const setReturnQuantity = useCallback((qty: number) => {
+    setState((prev) => ({
+      ...prev,
+      returnQuantity: Math.max(1, Math.min(5, Math.floor(qty))),
+    }));
   }, []);
 
   const togglePrepCheck = useCallback((key: keyof PrepChecks, checked: boolean) => {
@@ -129,23 +150,56 @@ export function useLoopBackState() {
     }));
   }, []);
 
+  const checkAllPrep = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      prepChecks: {
+        empty: true,
+        lid: true,
+        label: true,
+      },
+    }));
+  }, []);
+
   const submitDropOff = useCallback(() => {
     setState((prev) => {
       const target = getStation(prev.stations, prev.selectedStationId);
       const item =
         CONTAINER_OPTIONS.find((c) => c.id === prev.selectedContainerId) ??
         CONTAINER_OPTIONS[0];
-      const nextCapacity = Math.min(target.maxCapacity, target.capacity + 1);
+      const remaining = Math.max(1, target.maxCapacity - target.capacity);
+      const qty = Math.max(1, Math.min(prev.returnQuantity, remaining));
+      const nextCapacity = Math.min(target.maxCapacity, target.capacity + qty);
       const nextStatus =
         nextCapacity >= target.maxCapacity ? "full" : target.status;
+      const code = `LB-${Math.floor(1000 + Math.random() * 9000)}`;
+      const timeLabel = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
 
-      showToast(`Container logged at ${target.name}`);
+      showToast(
+        `${qty} × ${item.label} logged at ${target.name}`,
+      );
 
       return {
         ...prev,
         screen: "outcome",
         role: "user",
-        returnsCount: prev.returnsCount + 1,
+        returnQuantity: 1,
+        prepChecks: { empty: false, lid: false, label: false },
+        returnsCount: prev.returnsCount + qty,
+        returnHistory: [
+          {
+            code,
+            stationId: target.id,
+            stationName: target.name,
+            itemLabel: item.label,
+            quantity: qty,
+            createdAt: timeLabel,
+          },
+          ...prev.returnHistory.slice(0, 9),
+        ],
         stations: prev.stations.map((st) =>
           st.id === target.id
             ? { ...st, capacity: nextCapacity, status: nextStatus }
@@ -155,8 +209,10 @@ export function useLoopBackState() {
           type: "success",
           stationId: target.id,
           itemLabel: item.label,
-          code: `LB-${Math.floor(1000 + Math.random() * 9000)}`,
+          quantity: qty,
+          code,
         },
+        lastReportedIssue: null,
       };
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -170,6 +226,7 @@ export function useLoopBackState() {
         ...prev,
         screen: "outcome",
         role: "user",
+        lastReportedIssue: null,
         lastOutcome: {
           type: eff === "closed" ? "closed" : "full",
           stationId: st.id,
@@ -209,6 +266,7 @@ export function useLoopBackState() {
         };
         return {
           ...prev,
+          lastReportedIssue: newIssue,
           issues: [newIssue, ...prev.issues],
         };
       });
@@ -216,6 +274,10 @@ export function useLoopBackState() {
     },
     [showToast],
   );
+
+  const clearReportedIssue = useCallback(() => {
+    setState((prev) => ({ ...prev, lastReportedIssue: null }));
+  }, []);
 
   const openRecoveryReminder = useCallback(() => {
     setState((prev) => {
@@ -243,7 +305,7 @@ export function useLoopBackState() {
   }, []);
 
   const saveReminder = useCallback(
-    (stationId: string, customTime: string) => {
+    (stationId: string, customTime: string, customDay?: string) => {
       setState((prev) => ({
         ...prev,
         reminder: {
@@ -251,6 +313,7 @@ export function useLoopBackState() {
           enabled: true,
           paused: false,
           stationId,
+          customDay: customDay ?? prev.reminder.customDay,
           customTime: customTime || "18:30",
         },
       }));
@@ -389,11 +452,14 @@ export function useLoopBackState() {
     openStation,
     setSimulateFull,
     selectContainer,
+    setReturnQuantity,
     togglePrepCheck,
+    checkAllPrep,
     submitDropOff,
     goToRecovery,
     routeToAlternate,
     reportIssue,
+    clearReportedIssue,
     openRecoveryReminder,
     setReminderTrigger,
     saveReminder,

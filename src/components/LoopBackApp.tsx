@@ -22,11 +22,14 @@ export function LoopBackApp() {
     openStation,
     setSimulateFull,
     selectContainer,
+    setReturnQuantity,
     togglePrepCheck,
+    checkAllPrep,
     submitDropOff,
     goToRecovery,
     routeToAlternate,
     reportIssue,
+    clearReportedIssue,
     openRecoveryReminder,
     setReminderTrigger,
     saveReminder,
@@ -75,12 +78,15 @@ export function LoopBackApp() {
           <StationScreen
             station={selectedStation}
             selectedContainerId={state.selectedContainerId}
+            returnQuantity={state.returnQuantity}
             simulateFull={state.simulateFull}
             prepChecks={state.prepChecks}
             onBack={() => navigate("discover")}
             onToggleSimulateFull={setSimulateFull}
             onSelectContainer={selectContainer}
+            onQuantityChange={setReturnQuantity}
             onTogglePrep={togglePrepCheck}
+            onCheckAllPrep={checkAllPrep}
             onDropOff={submitDropOff}
             onGoRecovery={goToRecovery}
           />
@@ -91,11 +97,14 @@ export function LoopBackApp() {
             outcome={state.lastOutcome}
             stations={state.stations}
             returnsCount={state.returnsCount}
+            returnHistory={state.returnHistory}
+            lastReportedIssue={state.lastReportedIssue}
             onGoDiscover={() => navigate("discover")}
             onGoStation={() => navigate("station")}
             onGoReminders={() => navigate("reminders")}
             onRouteAlternate={routeToAlternate}
             onReportIssue={reportIssue}
+            onClearReportedIssue={clearReportedIssue}
             onRecoveryReminder={openRecoveryReminder}
           />
         )}

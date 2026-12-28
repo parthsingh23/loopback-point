@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { CapacityBar } from "@/components/ui/CapacityBar";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -22,6 +23,10 @@ export function OperatorScreen({
   onAction,
   onResolveIssue,
 }: OperatorScreenProps) {
+  const [issueFilter, setIssueFilter] = useState<"open" | "resolved" | "all">(
+    "all",
+  );
+
   const openStationsCount = stations.filter((s) => {
     const eff = getEffectiveStatus(s);
     return eff === "open" || eff === "near-full";
@@ -30,6 +35,12 @@ export function OperatorScreen({
     (s) => getEffectiveStatus(s) === "full",
   ).length;
   const openIssuesCount = issues.filter((i) => !i.resolved).length;
+  const resolvedIssuesCount = issues.length - openIssuesCount;
+  const filteredIssues = issues.filter((i) => {
+    if (issueFilter === "open") return !i.resolved;
+    if (issueFilter === "resolved") return i.resolved;
+    return true;
+  });
 
   return (
     <div className="space-y-8">
@@ -175,12 +186,43 @@ export function OperatorScreen({
 
         {/* User Issue Reports */}
         <section className="space-y-4 lg:col-span-4">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
-            User Issue Reports
-          </h2>
-          {issues.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">
+              User Issue Reports
+            </h2>
+            <div
+              role="group"
+              aria-label="Filter issue reports"
+              className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-semibold"
+            >
+              {(
+                [
+                  { id: "open" as const, label: `Open (${openIssuesCount})` },
+                  {
+                    id: "resolved" as const,
+                    label: `Done (${resolvedIssuesCount})`,
+                  },
+                  { id: "all" as const, label: `All (${issues.length})` },
+                ]
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setIssueFilter(tab.id)}
+                  className={`rounded-full px-2.5 py-1 transition ${
+                    issueFilter === tab.id
+                      ? "bg-white text-slate-900 shadow-sm"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {filteredIssues.length > 0 ? (
             <div className="space-y-3">
-              {issues.map((iss) => (
+              {filteredIssues.map((iss) => (
                 <div
                   key={iss.id}
                   className={`rounded-2xl border bg-white p-4 shadow-sm ${
@@ -229,7 +271,9 @@ export function OperatorScreen({
             </div>
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">
-              No user-reported issues right now.
+              {issueFilter === "all"
+                ? "No user-reported issues right now."
+                : `No ${issueFilter} issues right now.`}
             </div>
           )}
         </section>

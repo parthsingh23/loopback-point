@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoopBack Point — Assignment 8 SUS Calculator</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { margin-bottom: 20px; }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 4px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .subtitle { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+    th { font-size: 12px; color: var(--muted); background: #f8fafc; white-space: nowrap; }
+    td.num, th.num { text-align: center; width: 72px; }
+    input[type="number"] {
+      width: 52px;
+      padding: 5px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 13px;
+    }
+    input[type="text"] {
+      width: 68px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .stat-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .stat-val { font-size: 28px; font-weight: 800; margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .good { background: #ecfdf5; color: var(--emerald); }
+    .warn { background: #fffbeb; color: var(--amber); }
+    .bad { background: #fff1f2; color: var(--rose); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    button {
+      border: 1px solid var(--teal);
+      background: var(--teal);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin: 12px 0 0;
+    }
+    .note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="eyebrow">LoopBack Point · Assignment 8 Tool</p>
+      <h1>System Usability Scale (SUS) Calculator</h1>
+      <p class="subtitle">
+        Enter real ratings (1 = Strongly Disagree to 5 = Strongly Agree) from 3–5 participants after testing.
+        Leave unused participant columns blank. Nothing is pre-filled.
+      </p>
+    </header>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table id="susTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>SUS Statement</th>
+              <th class="num"><input type="text" id="name0" value="P1" aria-label="Participant 1 label" /></th>
+              <th class="num"><input type="text" id="name1" value="P2" aria-label="Participant 2 label" /></th>
+              <th class="num"><input type="text" id="name2" value="P3" aria-label="Participant 3 label" /></th>
+              <th class="num"><input type="text" id="name3" value="P4" aria-label="Participant 4 label" /></th>
+              <th class="num"><input type="text" id="name4" value="P5" aria-label="Participant 5 label" /></th>
+            </tr>
+          </thead>
+          <tbody id="susBody"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="2">Individual SUS Score (out of 100)</th>
+              <th class="num" id="score0">—</th>
+              <th class="num" id="score1">—</th>
+              <th class="num" id="score2">—</th>
+              <th class="num" id="score3">—</th>
+              <th class="num" id="score4">—</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" id="copyBtn">Copy Markdown Table</button>
+        <button type="button" class="secondary" id="clearBtn">Clear All Ratings</button>
+      </div>
+      <p class="note">Formula: odd items = rating − 1; even items = 5 − rating; total × 2.5. Benchmark: 68+ is above average; below 80 requires Version 2.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:16px;">Results Summary</h2>
+      <div class="summary">
+        <div class="stat">
+          <div class="stat-label">Completed Participants</div>
+          <div class="stat-val" id="countVal">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Average SUS Score</div>
+          <div class="stat-val" id="avgVal">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Guideline Status</div>
+          <div id="statusBadge" class="badge warn" style="margin-top:10px;font-size:13px;">Enter 3–5 complete sheets</div>
+        </div>
+      </div>
+      <pre id="mdOut">Complete at least one participant column to generate a Markdown table for your report.</pre>
+    </div>
+  </div>
+
+  <script>
+    const STATEMENTS = [
+      "I think that I would like to use this application frequently. (+)",
+      "I found the system unnecessarily complex. (−)",
+      "I thought the system was easy to use. (+)",
+      "I think that I would need the support of a technical person to be able to use this system. (−)",
+      "I found the various functions in this application were well-integrated. (+)",
+      "I thought there was too much inconsistency in this application. (−)",
+      "I would imagine that most people would learn to use this application very quickly. (+)",
+      "I found the application very cumbersome to use. (−)",
+      "I felt very confident using the application. (+)",
+      "I needed to learn a lot of things before I could get going with this application. (−)"
+    ];
+
+    const body = document.getElementById("susBody");
+    STATEMENTS.forEach((text, i) => {
+      const tr = document.createElement("tr");
+      let cells = `<td>${i + 1}</td><td>${text}</td>`;
+      for (let p = 0; p < 5; p++) {
+        cells += `<td class="num"><input type="number" min="1" max="5" step="1" id="r_${p}_${i}" aria-label="P${p + 1} item ${i + 1}" /></td>`;
+      }
+      tr.innerHTML = cells;
+      body.appendChild(tr);
+    });
+
+    function recalc() {
+      const scores = [];
+      const labels = [];
+      for (let p = 0; p < 5; p++) {
+        labels.push((document.getElementById(`name${p}`).value || `P${p + 1}`).trim());
+        let sum = 0;
+        let complete = true;
+        for (let i = 0; i < 10; i++) {
+          const val = Number(document.getElementById(`r_${p}_${i}`).value);
+          if (!Number.isInteger(val) || val < 1 || val > 5) {
+            complete = false;
+            break;
+          }
+          sum += (i % 2 === 0) ? (val - 1) : (5 - val);
+        }
+        const cell = document.getElementById(`score${p}`);
+        if (complete) {
+          const score = +(sum * 2.5).toFixed(1);
+          cell.textContent = score.toFixed(1);
+          scores.push({ p, score });
+        } else {
+          cell.textContent = "—";
+        }
+      }
+
+      document.getElementById("countVal").textContent = scores.length;
+      const avgEl = document.getElementById("avgVal");
+      const badge = document.getElementById("statusBadge");
+
+      if (scores.length === 0) {
+        avgEl.textContent = "—";
+        badge.className = "badge warn";
+        badge.textContent = "Enter 3–5 complete sheets";
+        document.getElementById("mdOut").textContent =
+          "Complete at least one participant column to generate a Markdown table for your report.";
+        return;
+      }
+
+      const avg = +(scores.reduce((a, b) => a + b.score, 0) / scores.length).toFixed(1);
+      avgEl.textContent = `${avg.toFixed(1)} / 100`;
+
+      if (avg >= 80) {
+        badge.className = "badge good";
+        badge.textContent = "Excellent (80+) — Version 2 optional";
+      } else if (avg >= 68) {
+        badge.className = "badge warn";
+        badge.textContent = "Above average (68–79) — Build Version 2";
+      } else {
+        badge.className = "badge bad";
+        badge.textContent = "Below average (<68) — Build Version 2";
+      }
+
+      const header = `| No. | Statement | ${labels.join(" | ")} |`;
+      const sep = `| --- | --- | ${labels.map(() => "---").join(" | ")} |`;
+      const rows = STATEMENTS.map((s, i) => {
+        const vals = [0, 1, 2, 3, 4].map((p) => document.getElementById(`r_${p}_${i}`).value || " ");
+        return `| ${i + 1} | ${s} | ${vals.join(" | ")} |`;
+      });
+      const scoreRow = `| **SUS** | **Score (/100)** | ${[0, 1, 2, 3, 4].map((p) => document.getElementById(`score${p}`).textContent).join(" | ")} |`;
+      document.getElementById("mdOut").textContent =
+        [header, sep, ...rows, scoreRow, "", `**Average SUS Score:** ${avg.toFixed(1)} / 100 (${scores.length} participants)`].join("\n");
+    }
+
+    document.querySelectorAll("input").forEach((el) => el.addEventListener("input", recalc));
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.querySelectorAll('input[type="number"]').forEach((el) => { el.value = ""; });
+      recalc();
+    });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("mdOut").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        const btn = document.getElementById("copyBtn");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy Markdown Table"; }, 1800);
+      } catch {
+        alert("Select and copy the Markdown text box below.");
+      }
+    });
+  </script>
+</body>
+</html>

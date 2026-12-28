@@ -57,11 +57,22 @@ export interface ReturnOutcome {
   stationId: string;
   code?: string;
   itemLabel?: string;
+  quantity?: number;
+}
+
+export interface ReturnRecord {
+  code: string;
+  stationId: string;
+  stationName: string;
+  itemLabel: string;
+  quantity: number;
+  createdAt: string;
 }
 
 export interface ReminderSettings {
   enabled: boolean;
   trigger: string;
+  customDay: string;
   customTime: string;
   stationId: string;
   channel: string;
@@ -74,9 +85,12 @@ export interface AppState {
   filter: StationFilter;
   selectedStationId: string;
   selectedContainerId: string;
+  returnQuantity: number;
   simulateFull: boolean;
   prepChecks: PrepChecks;
   lastOutcome: ReturnOutcome | null;
+  lastReportedIssue: IssueReport | null;
+  returnHistory: ReturnRecord[];
   stations: Station[];
   issues: IssueReport[];
   returnsCount: number;
