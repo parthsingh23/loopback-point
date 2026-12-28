@@ -1,0 +1,132 @@
+{
+  "dataset_status": "SYNTHETIC_SIMULATED_RECORDS_NOT_REAL_PARTICIPANTS",
+  "warning": "These are fictional test fixtures. They are not recruited participants, observed sessions, participant quotes, or evidence. Do not enter them as real Q2/Q3 results.",
+  "sessions": [
+    {
+      "id": "SIM-01",
+      "persona": "Sima-like customer",
+      "role": "customer",
+      "proxy": false,
+      "session_type": "scripted scenario walkthrough",
+      "scenario_ids": [
+        "CUST-01",
+        "CUST-05"
+      ],
+      "task_expectations": [
+        {
+          "task": "Find on-route station",
+          "expected_behavior": "Uses route/open filters and opens Central Market Grocery",
+          "risk_hypothesis": "Search/filter labels may need to be understood without explanation"
+        },
+        {
+          "task": "Return two bowls",
+          "expected_behavior": "Selects bowl, sets quantity two, confirms preparation checklist",
+          "risk_hypothesis": "Quantity and remaining-capacity feedback must be visible before submission"
+        },
+        {
+          "task": "Set reminder",
+          "expected_behavior": "Chooses a day/time and checks the preview",
+          "risk_hypothesis": "Custom day selection should be clearly associated with custom trigger"
+        }
+      ],
+      "feedback_hypotheses": [
+        "A route-based station list is useful when returning containers during an existing errand.",
+        "An optional reminder should not require an account or contact details."
+      ],
+      "quote": "NO QUOTE — no person was interviewed.",
+      "evidence_status": "simulated; no observation evidence collected"
+    },
+    {
+      "id": "SIM-02",
+      "persona": "Ram-like commuter",
+      "role": "customer",
+      "proxy": false,
+      "session_type": "scripted scenario walkthrough",
+      "scenario_ids": [
+        "CUST-02",
+        "CUST-03",
+        "CUST-04"
+      ],
+      "task_expectations": [
+        {
+          "task": "Check single-use box eligibility",
+          "expected_behavior": "Reads rejection reason and does not submit",
+          "risk_hypothesis": "Eligibility warning must be distinct from a temporary station error"
+        },
+        {
+          "task": "Complete prep checklist",
+          "expected_behavior": "Understands why drop-off remains disabled until all checks are done",
+          "risk_hypothesis": "Disabled button explanation should be adjacent to the action"
+        },
+        {
+          "task": "Recover from full station",
+          "expected_behavior": "Uses alternate station or submits issue report",
+          "risk_hypothesis": "Recovery choice should be clear and should not encourage leaving containers outside"
+        }
+      ],
+      "feedback_hypotheses": [
+        "A full station needs a clear next action, not just a red status label.",
+        "The user should understand why disposable packaging is not accepted."
+      ],
+      "quote": "NO QUOTE — no person was interviewed.",
+      "evidence_status": "simulated; no observation evidence collected"
+    },
+    {
+      "id": "SIM-03",
+      "persona": "Site operator desk workflow",
+      "role": "operator",
+      "proxy": true,
+      "session_type": "scripted operator-role simulation",
+      "scenario_ids": [
+        "OPS-01",
+        "OPS-02",
+        "OPS-03"
+      ],
+      "task_expectations": [
+        {
+          "task": "Find operational problems",
+          "expected_behavior": "Reads full-bin and open-issue KPI cards",
+          "risk_hypothesis": "KPI labels and issue counts should be consistent"
+        },
+        {
+          "task": "Log collection",
+          "expected_behavior": "Uses Log Collection (0%) and verifies station reopens",
+          "risk_hypothesis": "Collection action should visibly update capacity and customer view"
+        },
+        {
+          "task": "Resolve issue",
+          "expected_behavior": "Marks issue resolved and verifies filter counts",
+          "risk_hypothesis": "Open/Done/All filters should make status changes easy to verify"
+        }
+      ],
+      "feedback_hypotheses": [
+        "Operators need to distinguish a full bin from a closed station.",
+        "Collection should update customer availability immediately."
+      ],
+      "quote": "NO QUOTE — no real operator or proxy participant supplied feedback.",
+      "evidence_status": "simulated operator-role walkthrough; not participant testing"
+    },
+    {
+      "id": "SIM-04",
+      "persona": "Boundary-condition customer",
+      "role": "customer",
+      "proxy": false,
+      "session_type": "scripted edge-case test",
+      "scenario_ids": [
+        "EDGE-01"
+      ],
+      "task_expectations": [
+        {
+          "task": "Choose more containers than slots remaining",
+          "expected_behavior": "Quantity is capped at remaining free slots",
+          "risk_hypothesis": "The interface and state logic must prevent over-capacity"
+        }
+      ],
+      "feedback_hypotheses": [
+        "The quantity selector should reflect actual remaining capacity."
+      ],
+      "quote": "NO QUOTE — no person was interviewed.",
+      "evidence_status": "synthetic edge-case fixture"
+    }
+  ]
+}
